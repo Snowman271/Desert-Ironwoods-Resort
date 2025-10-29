@@ -1,40 +1,99 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Desert Ironwoods Resort</title>
-<link rel="stylesheet" href="style.css" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Desert Ironwoods Resort</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-<header>
-<nav class="navbar">
-<div class="logo">Desert Ironwoods Resort</div>
-<button class="hamburger" id="hamburger">☰</button>
-<ul class="nav-links" id="nav-links">
-<li><a href="index.html">Home</a></li>
-<li><a href="about.html">About Us</a></li>
-<li><a href="hours.html">Hours</a></li>
-<li><a href="rentals.html">Rentals</a></li>
-<li><a href="contact.html">Contact Us</a></li>
-</ul>
-</nav>
-</header>
+  <header>
+    <nav class="navbar navbar-expand-lg fixed-top bg-transparent" id="mainNav">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="index.html">
+          <img src="images/logo.png" alt="Desert Ironwoods Resort Logo" class="logo-img">
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav">
+            <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+            <li class="nav-item"><a class="nav-link" href="hours.html">Hours</a></li>
+            <li class="nav-item"><a class="nav-link" href="rentals.html">Rentals</a></li>
+            <li class="nav-item"><a class="nav-link" href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
 
+  <main>
+    <section class="hero d-flex flex-column justify-content-center align-items-center text-center" style="background-image: url('images/desert.jpg');">
+      <h1 class="display-4 fw-bold">Welcome to Paradise</h1>
+      <p class="lead">Your premier destination for relaxation and adventure in the desert.</p>
+    </section>
 
-<main>
-<section class="hero">
-<h1>Welcome to Desert Ironwoods Resort</h1>
-<p>Your premier destination for relaxation and adventure in the desert.</p>
-</section>
-</main>
+    <!-- Poolside Rooms Section -->
+    <section class="info-section" id="rooms">
+      <div class="container text-center py-5">
+        <h2 class="fw-bold mb-3">Poolside Rooms</h2>
+        <p>Relax in our luxurious poolside rooms with stunning views of the desert landscape. Enjoy modern amenities, spacious patios, and a refreshing escape steps from the water.</p>
+        <img src="images/hotel.png" alt="Poolside Rooms" class="img-fluid rounded shadow-lg mt-3">
+      </div>
+    </section>
 
+    <!-- Rental Company Section -->
+    <section class="info-section bg-light" id="rental">
+      <div class="container text-center py-5">
+        <h2 class="fw-bold mb-3">Rental Company</h2>
+        <p>Partnered with the best off-road rental company in the desert, we offer top-quality vehicles and gear to explore Ocotillo Wells and beyond.</p>
+        <img src="images/rental.png" alt="Rental Company" class="img-fluid rounded shadow-lg mt-3">
+      </div>
+    </section>
 
-<footer>
-<p>&copy; 2025 Desert Ironwoods Resort. All rights reserved.</p>
-</footer>
+    <!-- Hours and Location Section -->
+    <section class="info-section" id="hours-location">
+      <div class="container text-center py-5">
+        <h2 class="fw-bold mb-3">Hours & Location</h2>
+        <p>Visit us any day of the week! We're open year-round and located in the heart of the desert’s adventure zone.</p>
+        <ul class="list-unstyled">
+          <li><strong>Monday – Friday:</strong> 8:00 AM – 10:00 PM</li>
+          <li><strong>Saturday:</strong> 9:00 AM – 11:00 PM</li>
+          <li><strong>Sunday:</strong> 9:00 AM – 9:00 PM</li>
+        </ul>
+      </div>
+    </section>
+  </main>
 
+  <footer class="text-center text-white pt-5">
+    <div class="container mb-4">
+      <h5>Find Us</h5>
+      <div class="map-container mt-3 mb-4">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3388.062719055057!2d-116.155!3d33.146!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80db3b281234567%3A0xabcdef123456789!2s4875%20CA-78%2C%20Borrego%20Springs%2C%20CA%2092004!5e0!3m2!1sen!2sus!4v1611234567890"
+          width="100%"
+          height="300"
+          style="border:0;"
+          allowfullscreen=""
+          loading="lazy">
+        </iframe>
+      </div>
+      <a href="https://facebook.com" target="_blank" class="facebook-link">Follow us on Facebook</a>
+    </div>
+    <div class="bg-dark py-3">
+      <p class="mb-0">&copy; 2025 Desert Ironwoods Resort. All rights reserved.</p>
+    </div>
+  </footer>
 
-<script src="script.js"></script>
+  <!-- Floating Phone Button -->
+  <a href="tel:+15551234567" class="phone-button">
+    <i class="bi bi-telephone-fill"></i>
+  </a>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.js"></script>
 </body>
 </html>
