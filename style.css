@@ -47,6 +47,11 @@ body, html {
   position: relative;
 }
 
+.hero h1,
+.hero p {
+  text-shadow: none;
+}
+
 /* Info Sections */
 .info-section {
   padding: 80px 20px;
@@ -58,15 +63,27 @@ body, html {
 }
 
 /* Footer */
-footer {
+.footer-section {
   background-color: #111;
   color: white;
+  padding: 40px 20px;
 }
 
-.map-container iframe {
+.footer-info {
+  flex: 1;
+  min-width: 250px;
+}
+
+.map-container-small {
+  flex: 1;
+  min-width: 280px;
+  text-align: right;
+}
+
+.map-container-small iframe {
   border: 2px solid #444;
   border-radius: 10px;
-  box-shadow: 0 0 20px rgba(0,0,0,0.5);
+  box-shadow: 0 0 15px rgba(0,0,0,0.5);
 }
 
 /* Glowing Facebook link */
@@ -95,7 +112,7 @@ footer {
   padding: 15px 18px;
   border-radius: 50%;
   box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
-  z-index: 999;
+  z-index: 1000;
   transition: all 0.3s ease;
 }
 
