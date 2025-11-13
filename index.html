@@ -10,26 +10,81 @@
 <body>
   <!-- HEADER over hero -->
   <header>
-    <nav class="navbar navbar-expand-lg bg-transparent" id="mainNav">
-      <div class="container-fluid">
-        <a class="navbar-brand" href="index.html">
-          <img src="images/logo.png" alt="Desert Ironwoods Resort Logo" class="logo-img">
-        </a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
-                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-          <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
-          <ul class="navbar-nav">
-            <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
-            <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
-            <li class="nav-item"><a class="nav-link" href="hours.html">Hours</a></li>
-            <li class="nav-item"><a class="nav-link" href="https://www.ironwoodsrentals.com">Rentals</a></li>
-            <li class="nav-item"><a class="nav-link" href="contact.html">Plan Your Stay</a></li>
-          </ul>
-        </div>
-      </div>
-    </nav>
+<nav class="navbar navbar-expand-lg bg-transparent" id="mainNav">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="index.html">
+      <img src="images/logo.png" alt="Desert Ironwoods Resort Logo" class="logo-img">
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+            data-bs-target="#navbarNav" aria-controls="navbarNav"
+            aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav align-items-center">
+        <li class="nav-item">
+          <a class="nav-link active" href="index.html">Home</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="about.html">About Us</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="hours.html">Hours</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="https://www.ironwoodsrentals.com">Rentals</a>
+        </li>
+<!-- Store button FIRST, with proper separation -->
+<li class="nav-item nav-separator icon-link">
+  <a class="nav-link p-0" href="store.html" aria-label="Store">
+    <span class="icon-bag">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="24" height="34"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M6 8h12l-1 11H7L6 8z" />
+        <path d="M8.5 8V6a3.5 3.5 0 0 1 7 0v2" />
+      </svg>
+    </span>
+  </a>
+</li>
+
+<!-- Profile button AFTER store -->
+<li class="nav-item ms-2 icon-link">
+  <a class="nav-link p-0" href="profile.html" aria-label="Profile">
+    <span class="icon-profile">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="32" height="32"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <circle cx="12" cy="12" r="9" />
+        <circle cx="12" cy="9" r="3" />
+        <path d="M7 17c1.5-2 3.1-3 5-3s3.5 1 5 3" />
+      </svg>
+    </span>
+  </a>
+</li>
+
+
+</nav>
+
   </header>
 
   <!-- HERO -->
@@ -42,22 +97,34 @@
   </main>
 
     <!-- Poolside Rooms Section -->
-    <section class="info-section" id="rooms">
-      <div class="container text-center py-5">
-        <h2 class="fw-bold mb-3">Poolside Rooms</h2>
-        <p>Relax in our luxurious poolside rooms with stunning views of the desert landscape. Enjoy modern amenities, spacious patios, and a refreshing escape steps from the water.</p>
-        <img src="images/hotel.png" alt="Poolside Rooms" class="img-fluid rounded shadow-lg mt-3">
-      </div>
-    </section>
+<section class="info-section" id="rooms">
+  <div class="container text-center">
+
+    <div class="section-banner">
+      <h2>Poolside Rooms</h2>
+      <p>Relax in our luxurious poolside rooms with stunning desert views.</p>
+    </div>
+
+    <img src="images/hotel.png" alt="Poolside Rooms">
+  </div>
+</section>
+
 
     <!-- Rental Company Section -->
-    <section class="info-section bg-light" id="rental">
-      <div class="container text-center py-5">
-        <h2 class="fw-bold mb-3">Rental Company</h2>
-        <p>Partnered with the best off-road rental company in the desert, we offer top-quality vehicles and gear to explore Ocotillo Wells and beyond.</p>
-        <img src="images/rental.png" alt="Rental Company" class="img-fluid rounded shadow-lg mt-3">
-      </div>
-    </section>
+   <section class="info-section" id="rental">
+  <div class="container text-center">
+    
+
+    <div class="section-banner">
+      <h2>Rental Company</h2>
+      <p>Explore the desert with our top-quality off-road rental partners.</p>
+    </div>
+    <a href="https://www.ironwoodsrentals.com" class="rentals-banner">Book Now</a>
+
+
+    <img src="images/rental.png" alt="Rental Company">
+  </div>
+</section>
 
     <!-- Hours and Location Section -->
     <section class="info-section" id="hours-location">

@@ -17,33 +17,103 @@ header {
   z-index: 10;
 }
 
-/* Navbar */
-.navbar {
-  background: transparent !important;
-  color: black;
-  font-weight: 600;
-  box-shadow: none;
-  border: none;
-  padding: 1rem 2rem;
+
+
+
+
+
+
+
+
+
+/* Navbar base */
+.nav-separator {
+  margin-left: 40px !important;
 }
 
-/* Nav hover effect — black outline with subtle glow */
-.navbar .nav-link {
-  color: rgb(255, 255, 255) !important;
+.navbar {
+  background: transparent !important;
+  padding: 1rem 2rem;
+  box-shadow: none;
+  border: none;
+}
+
+/* Shared accent color (same as Book Now) */
+:root {
+  --accent-orange: #ff7a00;
+}
+
+/* UNIVERSAL NAV ITEM STYLE */
+.navbar .nav-item > a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 6px 10px;
+  color: #ffffff !important;
+
   text-transform: uppercase;
   letter-spacing: 0.5px;
   font-size: 1.3rem;
-  transition: all 0.3s ease;
-  border: 2px solid transparent;
-  padding: 6px 10px;
-  border-radius: 5px;
+  font-weight: 600;
+
+  /* prepare text for color-fill effect */
+  background-image: linear-gradient(to right, var(--accent-orange), var(--accent-orange));
+  background-size: 0% 100%;              /* start with no orange fill */
+  background-repeat: no-repeat;
+  background-position: 0 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+
+  transition:
+    transform 0.25s ease,
+    color 0.25s ease,
+    background-size 0.3s ease;
 }
 
-.navbar .nav-link:hover {
-  border-color: rgb(255, 255, 255);
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.4);
-  transform: translateY(-2px);
+/* Hover: bar moves + text appears to be colored by the bar */
+.navbar .nav-item > a:hover {
+  transform: scale(1.07);
+  color: transparent !important;          /* lets the gradient show inside the text */
+  background-size: 100% 100%;            /* orange fills across the letters */
 }
+
+/* ORANGE underline bar, synced with the text fill */
+.navbar .nav-item > a::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0%;
+  height: 3px;
+
+  background: var(--accent-orange);
+  border-radius: 2px;
+
+  transition: width 0.3s ease;
+}
+
+/* Bar expands under the text, matching the fill animation */
+.navbar .nav-item > a:hover::after {
+  width: 100%;
+}
+
+/* FIX: Prevent SVG icons from disappearing on hover */
+.navbar .nav-item > a svg {
+  fill: none;
+  stroke: currentColor;
+  transition: stroke 0.4s ease;
+}
+
+/* When the hover changes the text color, this updates the icons too */
+.navbar .nav-item > a:hover svg {
+  stroke: var(--accent-orange);
+}
+
+
+
+
 
 /* Logo */
 .logo-img {
@@ -58,7 +128,7 @@ header {
 /* HERO SECTION REDESIGN */
 .hero {
   background: url('images/desert.jpg') no-repeat center center/cover;
-  height: 95vh;
+  height: 100vh;
   color: #fff;
   display: flex;
   flex-direction: column;
@@ -78,6 +148,23 @@ header {
   height: 100%;
   background: rgba(0, 0, 0, 0.4);
   z-index: 1;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 120px;
+  background: linear-gradient(to bottom, transparent, rgba(0,0,0,0.35), #111);
+  pointer-events: none;
+}
+
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(10px); }
 }
 
 /* Hero Text Styling */
@@ -139,6 +226,101 @@ header {
   to { opacity: 1; transform: translateY(0); }
 }
 
+
+
+/* FULLSCREEN IMAGE SECTIONS – FIXED CLEAN VERSION */
+
+/* Section wrapper: no weird stretching, no extra padding */
+.info-section {
+  padding: 0;
+  margin: 0;
+}
+
+/* Kill Bootstrap's side padding for these sections only */
+.info-section .container {
+  max-width: 100%;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+/* Make the images ACTUALLY full screen, not stretched sideways */
+.info-section img {
+  width: 100%;        /* full width of the screen */
+  height: 90vh;      /* full height of the screen */
+  object-fit: cover;  /* no distortion, crops instead of stretching */
+  display: block;
+  margin: 0;
+  border-radius: 0;
+}
+
+/* Banner text above image */
+.section-banner {
+  padding: 40px 20px 20px;
+  text-align: center;
+}
+
+/* Title stays white */
+.section-banner h2 {
+  color: #ffffff;
+  font-size: 2.3rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+
+/* Only this text is gray */
+.section-banner p {
+  color: #cfcfcf;
+  font-size: 1.15rem;
+  max-width: 800px;
+  margin: 0 auto 20px;
+  line-height: 1.5;
+}
+
+/* Make Rentals section positioned for the ribbon overlay */
+#rental {
+  position: relative;
+  overflow: hidden; /* keeps ribbon edges hidden by the image */
+}
+
+/* Ribbon that stays INSIDE the image corner */
+.rentals-banner {
+  position: absolute;
+  bottom: 60px; /* distance from bottom */
+  right: -90px; /* pull ribbon under the image edge */
+  
+  background: #ff7a00;
+  color: white;
+  padding: 12px 100px; /* ribbon length */
+  
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+
+  transform: rotate(-45deg);
+  transform-origin: center;
+
+  box-shadow: 0 0 15px rgba(0,0,0,0.4);
+  z-index: 2;
+   text-decoration: none !important;
+  transition: all 0.3s ease;
+}
+
+/* Hover effect */
+.rentals-banner:hover {
+  background: #ff8f1f;
+  transform: rotate(-45deg) scale(1.05);
+  box-shadow: 0 0 25px rgba(255, 122, 0, 0.6);
+}
+
+/* Poolside Rooms image (tweak object-position to taste) */
+#rooms img {
+  width: 100%;
+  height: 90vh;          /* or your current height */
+  object-fit: cover;
+  object-position: center -10%;  /* show more of the top of the image */
+}
 
 
 /* Footer */
