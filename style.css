@@ -8,6 +8,24 @@ body, html {
   scroll-behavior: smooth;
 }
 
+/* DARK GRAY HEADER FOR ALL PAGES EXCEPT THE HOME PAGE */
+body:not(.home) header {
+  background: #1a1a1a !important; /* same as rights-reserved footer strip */
+  padding: 25px 0 !important;     /* adds top/bottom spacing */
+  position: relative !important;
+  z-index: 50;
+}
+
+/* Make nav text white so it is readable on dark gray */
+body:not(.home) .navbar .nav-link {
+  color: white !important;
+}
+
+/* Logo scaling fix on dark background */
+body:not(.home) .logo-img {
+  filter: brightness(1.1);
+}
+
 /* Header — sits over hero, transparent, no white */
 header {
   position: absolute;
@@ -516,4 +534,42 @@ footer.footer-section {
 /* Darken ONLY the rental image */
 #rental img {
   filter: brightness(0.6);
+}
+
+/*----------------     Store Page     -----------------*/
+/* Store grid item styles */
+.store-grid .store-item {
+  min-height: 40vh;              /* tall box feel */
+  border-radius: 12px;
+  border: none;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.25);
+  background-color: rgba(0, 0, 0, 0.65); /* if on dark/hero background */
+  color: #f5f5f5;
+}
+
+.store-item-img {
+  max-height: 120px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Buy Now button – matches Book Now styling */
+.btn-store-buy {
+  background-color: #ff7a00;
+  color: #fff;
+  font-weight: 600;
+  border-radius: 30px;
+  padding: 8px 18px;
+  border: none;
+  transition: all 0.25s ease;
+}
+
+.btn-store-buy:hover {
+  background-color: #ff7a00;
+  box-shadow: 0 0 18px rgba(255, 122, 0, 0.8);
+  color: #fff;
+  transform: scale(1.05);
 }

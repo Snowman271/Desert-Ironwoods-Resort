@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resort Store - Desert Ironwoods Resort</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link 
+    rel="stylesheet" 
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- FULL HEADER -->
+  <header>
+    <nav class="navbar navbar-expand-lg bg-transparent" id="mainNav">
+      <div class="container-fluid">
+
+        <a class="navbar-brand" href="index.html">
+          <img src="images/logo.png" alt="Desert Ironwoods Resort Logo" class="logo-img">
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+          data-bs-target="#navbarNav" aria-controls="navbarNav"
+          aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav align-items-center">
+
+            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+            <li class="nav-item"><a class="nav-link" href="hours.html">Hours</a></li>
+            <li class="nav-item"><a class="nav-link" href="https://www.ironwoodsrentals.com">Rentals</a></li>
+
+            <!-- Store icon -->
+            <li class="nav-item nav-separator icon-link">
+              <a class="nav-link p-0 active" href="store.html" aria-label="Store">
+                <span class="icon-bag">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24" height="34"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M6 8h12l-1 11H7L6 8z" />
+                    <path d="M8.5 8V6a3.5 3.5 0 0 1 7 0v2" />
+                  </svg>
+                </span>
+              </a>
+            </li>
+
+            <!-- Profile icon -->
+            <li class="nav-item ms-2 icon-link">
+              <a class="nav-link p-0" href="profile.html" aria-label="Profile">
+                <span class="icon-profile">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="32" height="32"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <circle cx="12" cy="12" r="9" />
+                    <circle cx="12" cy="9" r="3" />
+                    <path d="M7 17c1.5-2 3.1-3 5-3s3.5 1 5 3" />
+                  </svg>
+                </span>
+              </a>
+            </li>
+
+          </ul>
+        </div>
+
+      </div>
+    </nav>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="py-5">
+    <div class="container">
+
+      <!-- Store Hero -->
+      <section class="mb-5 text-center">
+        <h1 class="display-5 fw-bold mb-3">Resort Store</h1>
+        <p class="lead">Clothing and gear to remember your stay — designed for off-road days and poolside nights.</p>
+      </section>
+
+      <!-- Store Grid -->
+      <section class="store-grid">
+        <div class="row g-4">
+
+          <!-- Item 1 -->
+          <div class="col-md-4">
+            <div class="card store-item h-100">
+              <div class="card-body d-flex flex-column">
+                <img src="images/logo.png" alt="Resort Logo T-Shirt" class="store-item-img mb-3">
+                <h5 class="card-title mb-1">Resort Logo T-Shirt</h5>
+                <p class="text-muted mb-1">$24.99</p>
+                <p class="small flex-grow-1">Soft cotton tee with the Desert Ironwoods Resort logo, perfect on or off the trail.</p>
+                <div class="mt-2 text-end">
+                  <a href="#" class="btn btn-store-buy btn-sm">Buy Now</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 2 -->
+          <div class="col-md-4">
+            <div class="card store-item h-100">
+              <div class="card-body d-flex flex-column">
+                <img src="images/logo.png" alt="Desert Hoodie" class="store-item-img mb-3">
+                <h5 class="card-title mb-1">Desert Hoodie</h5>
+                <p class="text-muted mb-1">$49.99</p>
+                <p class="small flex-grow-1">Cozy mid-weight hoodie for cool desert nights, featuring our signature logo.</p>
+                <div class="mt-2 text-end">
+                  <a href="#" class="btn btn-store-buy btn-sm">Buy Now</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 3 -->
+          <div class="col-md-4">
+            <div class="card store-item h-100">
+              <div class="card-body d-flex flex-column">
+                <img src="images/logo.png" alt="Trucker Hat" class="store-item-img mb-3">
+                <h5 class="card-title mb-1">Trucker Hat</h5>
+                <p class="text-muted mb-1">$19.99</p>
+                <p class="small flex-grow-1">Breathable mesh-back hat to keep the sun out of your eyes on every ride.</p>
+                <div class="mt-2 text-end">
+                  <a href="#" class="btn btn-store-buy btn-sm">Buy Now</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 4 -->
+          <div class="col-md-4">
+            <div class="card store-item h-100">
+              <div class="card-body d-flex flex-column">
+                <img src="images/logo.png" alt="Performance Long Sleeve" class="store-item-img mb-3">
+                <h5 class="card-title mb-1">Performance Long Sleeve</h5>
+                <p class="text-muted mb-1">$34.99</p>
+                <p class="small flex-grow-1">Lightweight, moisture-wicking long sleeve made for long desert days.</p>
+                <div class="mt-2 text-end">
+                  <a href="#" class="btn btn-store-buy btn-sm">Buy Now</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 5 -->
+          <div class="col-md-4">
+            <div class="card store-item h-100">
+              <div class="card-body d-flex flex-column">
+                <img src="images/logo.png" alt="Poolside Tank Top" class="store-item-img mb-3">
+                <h5 class="card-title mb-1">Poolside Tank Top</h5>
+                <p class="text-muted mb-1">$21.99</p>
+                <p class="small flex-grow-1">Relax in style at the pool with a lightweight, logo-branded tank.</p>
+                <div class="mt-2 text-end">
+                  <a href="#" class="btn btn-store-buy btn-sm">Buy Now</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 6 -->
+          <div class="col-md-4">
+            <div class="card store-item h-100">
+              <div class="card-body d-flex flex-column">
+                <img src="images/logo.png" alt="Desert Beanie" class="store-item-img mb-3">
+                <h5 class="card-title mb-1">Desert Beanie</h5>
+                <p class="text-muted mb-1">$17.99</p>
+                <p class="small flex-grow-1">Warm and simple, ideal for cool desert nights by the fire.</p>
+                <div class="mt-2 text-end">
+                  <a href="#" class="btn btn-store-buy btn-sm">Buy Now</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="text-white pt-5 footer-section">
+    <div class="container">
+      <div class="row align-items-start g-4">
+
+        <!-- Logo + short blurb -->
+        <div class="col-md-3">
+          <div class="footer-info">
+            <a href="index.html" class="footer-home-link">
+              <img src="images/logo.png" alt="Desert Ironwoods Resort Logo" class="footer-logo mb-2">
+            </a>
+            <h5 class="fw-bold mt-2">Desert Ironwoods Resort</h5>
+            <p class="mb-2">Your off-road oasis in the heart of Anza Borrego, just across from Ocotillo Wells SVRA.</p>
+            <a href="https://www.facebook.com/DesertIronwoodsResort/" target="_blank" class="facebook-icon">
+              <i class="bi bi-facebook"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="col-md-3">
+          <h6 class="fw-bold mb-3">Quick Links</h6>
+          <ul class="list-unstyled footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="https://www.ironwoodsrentals.com" target="_blank">Rentals</a></li>
+            <li><a href="#trails">Hours &amp; Location</a></li>
+            <li><a href="store.html">Store</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact Info -->
+        <div class="col-md-3">
+          <h6 class="fw-bold mb-3">Contact</h6>
+          <p class="mb-1">
+            <strong>Phone:</strong> <a href="tel:+17607675670" class="footer-contact-link">(760) 767-5670</a>
+          </p>
+          <p class="mb-1">
+            <strong>Email:</strong> <a href="mailto:info@desertironwoods.com" class="footer-contact-link">info@desertironwoods.com</a>
+          </p>
+          <p class="mb-0">
+            <strong>Address:</strong><br>
+            <a 
+              href="https://www.google.com/maps/place/Desert+Ironwood+Resort/@33.1495006,-116.1834898,18.75z/data=!4m9!3m8!1s0x80da24ffdd29ee65:0xea13b5c2aac27e27!5m2!4m1!1i2!8m2!3d33.1492554!4d-116.1829023!16s%2Fg%2F1tg79b2v?entry=ttu&g_ep=EgoyMDI1MTExMS4wIKXMDSoASAFQAw%3D%3D"
+              target="_blank"
+              class="footer-address"
+            >
+              4875 CA-78<br>Borrego Springs, CA 92004
+            </a>
+          </p>
+        </div>
+
+        <!-- Quick Map Embed -->
+        <div class="col-md-3">
+          <h6 class="fw-bold mb-3">Find Us</h6>
+          <div class="map-container-small">
+            <iframe
+              src="https://www.google.com/maps/embed?&q=Desert+Ironwood+Resort,4875+CA-78,Borrego+Springs,CA+92004"
+              width="300"
+              height="200"
+              style="border:0;"
+              allowfullscreen=""
+              loading="lazy">
+            </iframe>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="bg-dark text-center py-3 mt-4">
+      <p class="mb-0">&copy; 2025 Desert Ironwoods Resort. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
