@@ -1,11 +1,31 @@
-/* General Page Setup */
-body, html {
+/* ===========================
+   GLOBAL / BASE
+=========================== */
+:root {
+  --accent-orange: #ff7a00;
+}
+
+html,
+body {
   margin: 0;
   padding: 0;
   width: 100%;
   height: 100%;
   font-family: 'Arial', sans-serif;
   scroll-behavior: smooth;
+}
+
+/* ===========================
+   HEADER / NAVBAR
+=========================== */
+
+/* Header sits over hero on home, but gets dark background on other pages */
+header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 10;
 }
 
 /* DARK GRAY HEADER FOR ALL PAGES EXCEPT THE HOME PAGE */
@@ -26,29 +46,7 @@ body:not(.home) .logo-img {
   filter: brightness(1.1);
 }
 
-/* Header — sits over hero, transparent, no white */
-header {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  z-index: 10;
-}
-
-
-
-
-
-
-
-
-
-
 /* Navbar base */
-.nav-separator {
-  margin-left: 40px !important;
-}
-
 .navbar {
   background: transparent !important;
   padding: 1rem 2rem;
@@ -56,9 +54,8 @@ header {
   border: none;
 }
 
-/* Shared accent color (same as Book Now) */
-:root {
-  --accent-orange: #ff7a00;
+.nav-separator {
+  margin-left: 40px !important;
 }
 
 /* UNIVERSAL NAV ITEM STYLE */
@@ -78,7 +75,7 @@ header {
 
   /* prepare text for color-fill effect */
   background-image: linear-gradient(to right, var(--accent-orange), var(--accent-orange));
-  background-size: 0% 100%;              /* start with no orange fill */
+  background-size: 0% 100%;       /* start with no orange fill */
   background-repeat: no-repeat;
   background-position: 0 0;
   -webkit-background-clip: text;
@@ -93,8 +90,8 @@ header {
 /* Hover: bar moves + text appears to be colored by the bar */
 .navbar .nav-item > a:hover {
   transform: scale(1.07);
-  color: transparent !important;          /* lets the gradient show inside the text */
-  background-size: 100% 100%;            /* orange fills across the letters */
+  color: transparent !important;      /* lets the gradient show inside the text */
+  background-size: 100% 100%;         /* orange fills across the letters */
 }
 
 /* ORANGE underline bar, synced with the text fill */
@@ -105,10 +102,8 @@ header {
   left: 0;
   width: 0%;
   height: 3px;
-
   background: var(--accent-orange);
   border-radius: 2px;
-
   transition: width 0.3s ease;
 }
 
@@ -124,14 +119,10 @@ header {
   transition: stroke 0.4s ease;
 }
 
-/* When the hover changes the text color, this updates the icons too */
+/* Icon color on hover */
 .navbar .nav-item > a:hover svg {
   stroke: var(--accent-orange);
 }
-
-
-
-
 
 /* Logo */
 .logo-img {
@@ -139,11 +130,15 @@ header {
   transition: transform 0.3s ease;
   transform: scale(1);
 }
+
 .logo-img:hover {
   transform: scale(1.2);
 }
 
-/* HERO SECTION REDESIGN */
+/* ===========================
+   HERO
+=========================== */
+
 .hero {
   background: url('images/desert.jpg') no-repeat center center/cover;
   height: 100vh;
@@ -157,17 +152,19 @@ header {
   overflow: hidden;
 }
 
-/* Add a subtle dark overlay for better contrast */
+/* Dark overlay for contrast */
 .hero::before {
   content: "";
   position: absolute;
-  top: 0; left: 0;
+  top: 0; 
+  left: 0;
   width: 100%;
   height: 100%;
   background: rgba(0, 0, 0, 0.4);
   z-index: 1;
 }
 
+/* Bottom fade into darker section */
 .hero::after {
   content: "";
   position: absolute;
@@ -179,17 +176,11 @@ header {
   pointer-events: none;
 }
 
-
-@keyframes bounce {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(10px); }
-}
-
-/* Hero Text Styling */
+/* Hero text */
 .hero h1 {
   position: relative;
   z-index: 2;
-  font-family: 'Playfair Display', serif; /* Elegant resort vibe */
+  font-family: 'Playfair Display', serif;
   font-size: 4rem;
   font-weight: 800;
   letter-spacing: 2px;
@@ -202,7 +193,7 @@ header {
 .hero p {
   position: relative;
   z-index: 2;
-  font-family: 'Poppins', sans-serif; /* modern clean font */
+  font-family: 'Poppins', sans-serif;
   font-size: 1.3rem;
   color: #f8f8f8;
   margin-top: 15px;
@@ -215,7 +206,7 @@ header {
 .btn-book-now {
   position: relative;
   z-index: 2;
-  background-color: #ff7a00; /* vibrant orange */
+  background-color: #ff7a00;
   color: #fff;
   font-size: 1.3rem;
   font-weight: 600;
@@ -228,7 +219,7 @@ header {
 }
 
 .btn-book-now:hover {
-  background-color: #ff7a00; /* vibrant orange */
+  background-color: #ff7a00;
   box-shadow: 0 0 25px rgba(255, 153, 0, 0.8);
   transform: scale(1.05);
   color: #fff;
@@ -237,28 +228,53 @@ header {
 /* Simple entrance animations */
 @keyframes fadeInDown {
   from { opacity: 0; transform: translateY(-40px); }
-  to { opacity: 1; transform: translateY(0); }
+  to   { opacity: 1; transform: translateY(0); }
 }
+
 @keyframes fadeInUp {
   from { opacity: 0; transform: translateY(40px); }
-  to { opacity: 1; transform: translateY(0); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 
+/* ===========================
+   FULLSCREEN IMAGE SECTIONS
+=========================== */
 
-
-/* FULLSCREEN IMAGE SECTIONS – FIXED CLEAN VERSION */
-.info-section img {
-  position: relative;
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-/* Move the .image-text anchor to the image, not the container */
 .info-section {
   position: relative;
 }
 
+/* Full-width image behavior */
+.info-section .container {
+  max-width: 100%;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.info-section img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 90vh;
+  object-fit: cover;
+  margin: 0;
+  border-radius: 0;
+}
+
+/* Wrapper allows text to anchor correctly to image */
+.image-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.image-wrapper img {
+  width: 100%;
+  height: 90vh;
+  object-fit: cover;
+  display: block;
+}
+
+/* Centered text overlay on images */
 .image-text {
   position: absolute;
   top: 50%;
@@ -268,32 +284,17 @@ header {
   z-index: 5;
 }
 
-/* Wrapper allows image-text to center correctly */
-.image-wrapper {
-  position: relative;
-  width: 100%;
-}
-
-.image-wrapper img {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-
-
-/* H3 — one line, centered, lighter weight */
 .image-text h3 {
   font-family: 'Poppins', sans-serif;
   font-size: 4rem;
-  font-weight: 500;       /* lowered from 900 → 500 */
+  font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 3px;
-  white-space: nowrap;    /* forces ONE line */
+  white-space: nowrap;
   margin: 0;
   color: #ffffff;
 }
 
-/* Subtitle under H3 */
 .image-text p {
   font-family: 'Poppins', sans-serif;
   font-size: 1.3rem;
@@ -302,25 +303,7 @@ header {
   margin-top: 10px;
 }
 
-
-
-/* Kill Bootstrap's side padding for these sections only */
-.info-section .container {
-  max-width: 100%;
-  padding-left: 0;
-  padding-right: 0;
-}
-
-/* Make the images ACTUALLY full screen, not stretched sideways */
-.info-section img {
-  width: 100%;        /* full width of the screen */
-  height: 90vh;      /* full height of the screen */
-  object-fit: cover;  /* no distortion, crops instead of stretching */
-  display: block;
-  margin: 0;
-  border-radius: 0;
-}
-/* Section banner layout */
+/* Section banner above/below fullimage sections */
 .section-banner {
   padding-top: 100px;
   padding-bottom: 100px;
@@ -328,7 +311,6 @@ header {
   background-color: rgb(211, 210, 210);
 }
 
-/* Title POP effect */
 .section-banner h2 {
   font-size: 2.8rem;
   font-weight: 800;
@@ -337,7 +319,6 @@ header {
   text-transform: uppercase;
 }
 
-/* Keep paragraph text gray */
 .section-banner p {
   color: #918d8d;
   font-size: 1.15rem;
@@ -346,28 +327,41 @@ header {
   margin: 15px auto 0;
 }
 
+/* Poolside Rooms image tweaks */
+#rooms img {
+  height: 90vh;
+  object-fit: cover;
+  object-position: center 0%;
+  filter: brightness(0.6); /* slightly darker for text contrast */
+}
 
+/* Rental image stays locked to the bottom (no cutting off lower part) */
+#rental img {
+  height: 90vh;
+  object-fit: cover;
+  object-position: center bottom;
+  filter: brightness(0.6);
+}
 
+/* ===========================
+   RENTALS RIBBON
+=========================== */
 
-
-
-
-/* Make Rentals section positioned for the ribbon overlay */
 #rental {
   position: relative;
   overflow: hidden; /* keeps ribbon edges hidden by the image */
 }
 
-/* Ribbon that stays INSIDE the image corner */
+/* Ribbon that stays inside the image corner */
 .rentals-banner {
   position: absolute;
-  bottom: 60px; /* distance from bottom */
-  right: -90px; /* pull ribbon under the image edge */
-  
+  bottom: 60px;
+  right: -90px;
+
   background: #ff7a00;
   color: white;
-  padding: 12px 100px; /* ribbon length */
-  
+  padding: 12px 100px;
+
   font-size: 1.2rem;
   font-weight: 700;
   text-transform: uppercase;
@@ -378,26 +372,20 @@ header {
 
   box-shadow: 0 0 15px rgba(0,0,0,0.4);
   z-index: 2;
-   text-decoration: none !important;
+  text-decoration: none !important;
   transition: all 0.3s ease;
 }
 
-/* Hover effect */
 .rentals-banner:hover {
   background: #ff8f1f;
   transform: rotate(-45deg) scale(1.05);
   box-shadow: 0 0 25px rgba(255, 122, 0, 0.6);
 }
 
-/* Poolside Rooms image (tweak object-position to taste) */
-#rooms img {
-  width: 100%;
-  height: 90vh;          /* or your current height */
-  object-fit: cover;
-  object-position: center 00%;  /* show more of the top of the image */
-}
+/* ===========================
+   HOURS BOX ON TRAILS IMAGE
+=========================== */
 
-/* Hours box on Trails image — wider + shorter */
 .hours-on-trails-box {
   position: absolute;
   top: 50%;
@@ -408,8 +396,8 @@ header {
   color: #333;
   padding: 40px 35px;
 
-  width: 420px;       /* wider */
-  height: auto;       /* auto height instead of tall rectangle */
+  width: 420px;
+  height: auto;
 
   border-radius: 12px;
   box-shadow: 0 8px 30px rgba(0,0,0,0.25);
@@ -418,28 +406,32 @@ header {
   z-index: 5;
 }
 
-
-/* Title */
 .hours-on-trails-box h2 {
   font-size: 2rem;
   font-weight: 700;
   margin-bottom: 20px;
 }
 
-/* Hours list */
 .hours-on-trails-box ul {
   font-size: 1.2rem;
   line-height: 1.7;
   color: #555;
 }
 
-/* Address */
 .hours-on-trails-box .address {
   margin-top: 20px;
   font-size: 1rem;
   color: #444;
 }
 
+/* ===========================
+   FOOTER
+=========================== */
+
+footer.footer-section {
+  background: #111 !important;   /* deep charcoal */
+  color: #ffffff !important;
+}
 
 .footer-logo {
   height: 50px;
@@ -483,15 +475,10 @@ header {
   text-decoration: underline;
 }
 
-footer.footer-section {
-  background: #111 !important;   /* deep charcoal */
-  color: #ffffff !important;
-}
-
 /* Facebook Icon Base */
 .facebook-icon {
-  font-size: 2rem;        /* size of the icon */
-  color: #ffffff;         /* normal color */
+  font-size: 2rem;
+  color: #ffffff;
   text-decoration: none;
   transition: 0.3s ease;
   display: inline-block;
@@ -500,15 +487,324 @@ footer.footer-section {
 
 /* Glow hover effect */
 .facebook-icon:hover {
-  color: #1877f2;         /* Facebook blue */
+  color: #1877f2;
   text-shadow: 0 0 12px rgba(24, 119, 242, 0.8),
                0 0 24px rgba(24, 119, 242, 0.6);
   transform: scale(1.1);
 }
 
+/* ============================================================
+   ABOUT PAGE — NEW REDESIGN
+   ============================================================ */
+
+/* ABOUT PAGE — New Layout */
+
+/* ABOUT TITLE — SOFT DESERT SAND */
+.about-title-section {
+  background: #f4e7d3a2; /* desert sand tone */
+  padding: 80px 0;
+}
+
+.about-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 3.2rem;
+  font-weight: 800;
+  color: #3a2f24;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.about-subtitle {
+  font-size: 1.25rem;
+  color: #6a5e52;
+  max-width: 700px;
+  margin: 15px auto 0;
+  line-height: 1.6;
+}
+
+/* Alternating Split Layout */
+.about-split-section img.about-split-img {
+  width: 100%;
+  height: 380px;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+}
+
+.about-split-img-small {
+  width: 60%;
+  display: block;
+  margin: 0 auto;
+  filter: brightness(0.95);
+}
+
+.about-split-section h2 {
+  font-size: 2.3rem;
+  font-weight: 800;
+  color: #333;
+}
+
+.about-split-section p {
+  color: #666;
+  font-size: 1.15rem;
+}
+
+.hours-accent-card {
+  display: flex;
+  background: #fff;
+  max-width: 900px;
+  margin: auto;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 12px 35px rgba(0,0,0,0.15);
+}
+
+.accent-bar {
+  width: 20px;
+  background: #ff7a00;
+}
+
+.hours-accent-content {
+  padding: 40px 50px;
+  flex: 1;
+}
+
+.hours-accent-content h2 {
+  font-size: 2.4rem;
+  font-weight: 800;
+  margin-bottom: 25px;
+  color: #222;
+}
+
+.hours-accent-content ul {
+  list-style: none;
+  padding: 0;
+  font-size: 1.2rem;
+  color: #555;
+}
+
+.hours-accent-content li {
+  margin-bottom: 10px;
+}
+
+.accent-address a {
+  font-size: 1.15rem;
+  color: #ff7a00;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.accent-address a:hover {
+  text-decoration: underline;
+}
+
+/* ============================================================
+   ABOUT PAGE (about.html)
+   Banner • Intro Text • Alternating Sections • Hours & Location
+   ============================================================ */
+
+/* -------- TOP TITLE SECTION (if used) -------- */
+.about-title-section h1 {
+  font-size: 3rem;
+  font-weight: 800;
+  color: #222;
+}
+
+.about-title-section p {
+  color: #666;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+/* Orange Online Store Button */
+.btn-online-store {
+  background-color: #ff7a00;
+  color: #fff;
+  padding: 12px 28px;
+  border-radius: 40px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-block;
+  transition: 0.3s ease;
+}
+
+.btn-online-store:hover {
+  background-color: #ff8d22;
+  box-shadow: 0 0 20px rgba(255, 122, 0, 0.7);
+  transform: scale(1.05);
+  color: #fff;
+}
+
+/* ===============================
+   BANNER IMAGE (no overlay, no text)
+=============================== */
+.about-banner-image img {
+  width: 100%;
+  height: 45vh;      /* not too tall */
+  object-fit: cover;
+  display: block;
+  filter: brightness(0.92);
+}
+
+/* ===============================
+   TEXT BELOW THE BANNER
+=============================== */
+.about-banner-text-section {
+  padding-top: 60px;
+  padding-bottom: 60px;
+}
+
+.about-banner-text-section h2 {
+  font-size: 2.6rem;
+  font-weight: 800;
+  color: #222;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.about-banner-text {
+  max-width: 850px;
+  font-size: 1.2rem;
+  line-height: 1.6;
+  color: #666;
+  margin-left: auto;
+  margin-right: auto;
+}
 
 
-/* Responsive */
+/* ===============================
+   ALTERNATING SPLIT SECTIONS
+   (Family • Motel & Pool • Store • RV)
+=============================== */
+
+.about-split-section {
+  padding-top: 70px;
+  padding-bottom: 70px;
+}
+
+.about-split-section img.about-split-img {
+  width: 100%;
+  height: 380px;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+}
+
+/* smaller version if needed */
+.about-split-img-small {
+  width: 60%;
+  display: block;
+  margin: 0 auto;
+  filter: brightness(0.95);
+}
+
+.about-split-section h2 {
+  font-size: 2.3rem;
+  font-weight: 800;
+  color: #333;
+}
+
+.about-split-section p {
+  color: #666;
+  font-size: 1.15rem;
+}
+
+
+/* ===============================
+   HOURS & LOCATION (TEXT CARD ONLY)
+=============================== */
+
+.about-hours-card {
+  padding-top: 70px;
+  padding-bottom: 80px;
+}
+
+.hours-card {
+  max-width: 700px;
+  margin: auto;
+  background: #ffffff;
+  padding: 40px 50px;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  text-align: center;
+}
+
+.hours-card h2 {
+  font-size: 2.4rem;
+  font-weight: 800;
+  color: #333;
+  margin-bottom: 20px;
+}
+
+.hours-card p,
+.hours-card ul {
+  color: #666;
+  font-size: 1.15rem;
+  line-height: 1.7;
+}
+
+.hours-card ul {
+  list-style: none;
+  padding: 0;
+  margin: 15px 0 0;
+}
+
+.hours-card ul li {
+  margin-bottom: 6px;
+}
+
+
+/* ===============================
+   RESPONSIVE ADJUSTMENTS
+=============================== */
+
+@media (max-width: 992px) {
+  .about-banner-image img {
+    height: 40vh;
+  }
+
+  .about-split-section img.about-split-img {
+    height: 320px;
+  }
+}
+
+@media (max-width: 768px) {
+  .about-banner-image img {
+    height: 35vh;
+  }
+
+  .about-banner-text-section h2 {
+    font-size: 2rem;
+  }
+
+  .about-banner-text {
+    font-size: 1.05rem;
+  }
+
+  .about-split-section {
+    padding-top: 50px;
+    padding-bottom: 50px;
+  }
+
+  .about-split-section .col-md-6 {
+    text-align: center;
+    margin-bottom: 25px;
+  }
+
+  .hours-card {
+    padding: 30px;
+  }
+
+  .hours-card h2 {
+    font-size: 2rem;
+  }
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+
 @media (max-width: 768px) {
   .logo-img {
     height: 90px;
@@ -520,56 +816,5 @@ footer.footer-section {
     font-size: 1rem;
   }
 }
-/* Rental image stays locked to the bottom (no cutting off the lower part) */
-#rental img {
-  object-fit: cover;
-  object-position: center bottom;   /* ← forces image to anchor at the bottom */
-}
 
-/* Darken ONLY the hotel image */
-#rooms img {
-  filter: brightness(0.6); /* 0.7 = slightly darker, lower = darker */
-}
 
-/* Darken ONLY the rental image */
-#rental img {
-  filter: brightness(0.6);
-}
-
-/*----------------     Store Page     -----------------*/
-/* Store grid item styles */
-.store-grid .store-item {
-  min-height: 40vh;              /* tall box feel */
-  border-radius: 12px;
-  border: none;
-  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.25);
-  background-color: rgba(0, 0, 0, 0.65); /* if on dark/hero background */
-  color: #f5f5f5;
-}
-
-.store-item-img {
-  max-height: 120px;
-  width: auto;
-  object-fit: contain;
-  display: block;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-/* Buy Now button – matches Book Now styling */
-.btn-store-buy {
-  background-color: #ff7a00;
-  color: #fff;
-  font-weight: 600;
-  border-radius: 30px;
-  padding: 8px 18px;
-  border: none;
-  transition: all 0.25s ease;
-}
-
-.btn-store-buy:hover {
-  background-color: #ff7a00;
-  box-shadow: 0 0 18px rgba(255, 122, 0, 0.8);
-  color: #fff;
-  transform: scale(1.05);
-}
