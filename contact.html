@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Contact Desert Ironwoods Resort — book a room, get directions, or ask us anything. Located at 4875 CA-78, Borrego Springs, CA 92004." />
+  <title>Contact Us — Desert Ironwoods Resort</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="subpage">
+
+  <!-- ===================== NAVBAR ===================== -->
+  <header id="mainNav">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <img src="images/logo.png" alt="Desert Ironwoods Resort">
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="trails.html">Trails</a>
+        <a href="https://www.ironwoodsrentals.com" target="_blank" rel="noopener">Rentals</a>
+        <a href="contact.html" class="active">Contact</a>
+      </nav>
+      <button id="menuToggle" class="hamburger" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===================== MOBILE OVERLAY ===================== -->
+  <div id="mobileOverlay" class="mobile-overlay">
+    <nav class="mobile-nav">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="trails.html">Trails</a>
+      <a href="https://www.ironwoodsrentals.com" target="_blank" rel="noopener">Rentals</a>
+      <a href="contact.html">Contact</a>
+      <a href="contact.html" class="mobile-cta">Book Your Stay</a>
+    </nav>
+  </div>
+
+  <!-- ===================== PAGE BANNER ===================== -->
+  <section class="page-banner">
+    <div class="page-banner-bg" style="background-image: url('images/desert.jpg');"></div>
+    <div class="page-banner-overlay"></div>
+    <div class="page-banner-content">
+      <span class="label">Get in Touch</span>
+      <h1 class="title">Contact Us</h1>
+    </div>
+  </section>
+
+  <!-- ===================== CONTACT SECTION ===================== -->
+  <section class="contact-section">
+    <div class="contact-inner">
+
+      <!-- LEFT: Info Cards -->
+      <div class="contact-info">
+
+        <div data-reveal>
+          <span class="label" style="display:block; margin-bottom: 10px;">Reach Us</span>
+          <h2 class="title" style="font-size: 2rem; margin-bottom: 28px;">We'd Love to<br>Hear From You</h2>
+        </div>
+
+        <div class="contact-info-card" data-reveal data-delay="1">
+          <div class="contact-icon"><i class="bi bi-telephone-fill"></i></div>
+          <div class="contact-info-text">
+            <h4>Phone</h4>
+            <a href="tel:+17607675670">(760) 767-5670</a>
+          </div>
+        </div>
+
+        <div class="contact-info-card" data-reveal data-delay="2">
+          <div class="contact-icon"><i class="bi bi-envelope-fill"></i></div>
+          <div class="contact-info-text">
+            <h4>Email</h4>
+            <a href="mailto:info@desertironwoods.com">info@desertironwoods.com</a>
+          </div>
+        </div>
+
+        <div class="contact-info-card" data-reveal data-delay="3">
+          <div class="contact-icon"><i class="bi bi-geo-alt-fill"></i></div>
+          <div class="contact-info-text">
+            <h4>Address</h4>
+            <a href="https://www.google.com/maps/place/Desert+Ironwood+Resort/" target="_blank" rel="noopener">
+              4875 CA-78<br>Borrego Springs, CA 92004
+            </a>
+          </div>
+        </div>
+
+        <div class="contact-info-card" data-reveal data-delay="4">
+          <div class="contact-icon"><i class="bi bi-clock-fill"></i></div>
+          <div class="contact-info-text">
+            <h4>Hours</h4>
+            <p>Mon–Fri: 8 AM – 10 PM<br>Saturday: 9 AM – 11 PM<br>Sunday: 9 AM – 9 PM</p>
+          </div>
+        </div>
+
+        <div class="contact-info-card" data-reveal data-delay="5">
+          <div class="contact-icon"><i class="bi bi-facebook"></i></div>
+          <div class="contact-info-text">
+            <h4>Social</h4>
+            <a href="https://www.facebook.com/DesertIronwoodsResort/" target="_blank" rel="noopener">
+              Facebook — Desert Ironwoods Resort
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- RIGHT: Contact Form -->
+      <div class="contact-form-card" data-reveal="right">
+        <h2>Send Us a Message</h2>
+        <p class="form-sub">Have a question about booking, rentals, or the resort? We'll get back to you as soon as possible.</p>
+
+        <form id="contactForm" novalidate>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="firstName">First Name</label>
+              <input type="text" id="firstName" name="firstName" placeholder="John" required>
+            </div>
+            <div class="form-group">
+              <label for="lastName">Last Name</label>
+              <input type="text" id="lastName" name="lastName" placeholder="Smith" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" name="email" placeholder="john@email.com" required>
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" name="phone" placeholder="(555) 000-0000">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="subject">What can we help you with?</label>
+            <select id="subject" name="subject">
+              <option value="" disabled selected>Select a topic…</option>
+              <option value="booking">Room Booking</option>
+              <option value="rv">RV Park Inquiry</option>
+              <option value="rentals">Off-Road Rentals</option>
+              <option value="general">General Question</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="Tell us what you need…" required></textarea>
+          </div>
+
+          <button type="submit" class="btn-orange form-submit">Send Message</button>
+
+          <div id="formSuccess" class="form-success">
+            <i class="bi bi-check-circle-fill"></i> &nbsp;Your message was sent! We'll be in touch soon.
+          </div>
+
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================== MAP ===================== -->
+  <section class="contact-map-section">
+    <div class="contact-map-inner" data-reveal>
+      <iframe
+        loading="lazy"
+        allowfullscreen
+        referrerpolicy="no-referrer-when-downgrade"
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3387.7306464289267!2d-116.18349!3d33.1492554!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80da24ffdd29ee65%3A0xea13b5c2aac27e27!2sDesert%20Ironwood%20Resort!5e0!3m2!1sen!2sus!4v1738800000000"
+      ></iframe>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+
+      <div class="footer-brand">
+        <a href="index.html">
+          <img src="images/logo.png" alt="Desert Ironwoods Resort">
+        </a>
+        <p>Your off-road oasis in the heart of Anza Borrego, just across from Ocotillo Wells SVRA.</p>
+        <div class="footer-social">
+          <a href="https://www.facebook.com/DesertIronwoodsResort/" target="_blank" rel="noopener" aria-label="Facebook">
+            <i class="bi bi-facebook"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h6>Quick Links</h6>
+        <ul class="footer-nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="trails.html">Trails</a></li>
+          <li><a href="https://www.ironwoodsrentals.com" target="_blank" rel="noopener">Rentals</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h6>Contact</h6>
+        <div class="footer-contact-row">
+          <i class="bi bi-telephone-fill"></i>
+          <a href="tel:+17607675670">(760) 767-5670</a>
+        </div>
+        <div class="footer-contact-row">
+          <i class="bi bi-envelope-fill"></i>
+          <a href="mailto:info@desertironwoods.com">info@desertironwoods.com</a>
+        </div>
+        <div class="footer-contact-row">
+          <i class="bi bi-geo-alt-fill"></i>
+          <a href="https://www.google.com/maps/place/Desert+Ironwood+Resort/" target="_blank" rel="noopener">
+            4875 CA-78<br>Borrego Springs, CA 92004
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-col footer-find-us">
+        <h6>Find Us</h6>
+        <div class="footer-map">
+          <iframe
+            loading="lazy"
+            allowfullscreen
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3387.7306464289267!2d-116.18349!3d33.1492554!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80da24ffdd29ee65%3A0xea13b5c2aac27e27!2sDesert%20Ironwood%20Resort!5e0!3m2!1sen!2sus!4v1738800000000"
+          ></iframe>
+        </div>
+      </div>
+
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 Desert Ironwoods Resort. All rights reserved.</p>
+      <p>4875 CA-78, Borrego Springs, CA 92004</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

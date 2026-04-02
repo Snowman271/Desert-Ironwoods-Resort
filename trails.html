@@ -3,274 +3,570 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Trails - Desert Ironwoods Resort</title>
+  <meta name="description" content="Explore trails and points of interest near Desert Ironwoods Resort — Blowsand Hill, Shell Reef, Pumpkin Patch, Gas Domes, and more in Ocotillo Wells SVRA." />
+  <title>Trails — Desert Ironwoods Resort</title>
 
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
   <link rel="stylesheet" href="style.css" />
 </head>
-
 <body class="subpage">
 
-  <!-- HEADER -->
-  <header>
-    <nav class="navbar navbar-expand-lg" id="mainNav">
-      <div class="container-fluid">
-
-        <a class="navbar-brand" href="index.html">
-          <img src="images/logo.png" alt="Desert Ironwoods Resort Logo" class="logo-img">
-        </a>
-
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
-                data-bs-target="#navbarNav" aria-controls="navbarNav"
-                aria-expanded="false" aria-label="Toggle navigation">
-          <span class="navbar-toggler-icon"></span>
-        </button>
-
-        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
-          <ul class="navbar-nav align-items-center">
-            <li class="nav-item">
-              <a class="nav-link" href="index.html">Home</a>
-            </li>
-
-            <li class="nav-item">
-              <a class="nav-link" href="about.html">About Us</a>
-            </li>
-
-            <li class="nav-item">
-              <a class="nav-link active" href="trails.html">Trails</a>
-            </li>
-
-            <li class="nav-item">
-              <a class="nav-link" href="https://www.ironwoodsrentals.com" target="_blank">Rentals</a>
-            </li>
-
-            <!-- Store icon only -->
-            <li class="nav-item nav-separator icon-link">
-              <a class="nav-link p-0" href="store.html" aria-label="Store">
-                <span class="icon-bag">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="36" height="44"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2.2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <path d="M6 8h12l-1 11H7L6 8z" />
-                    <path d="M8.5 8V6a3.5 3.5 0 0 1 7 0v2" />
-                  </svg>
-                </span>
-              </a>
-            </li>
-
-          </ul>
-        </div>
-      </div>
-    </nav>
+  <!-- ===================== NAVBAR ===================== -->
+  <header id="mainNav">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <img src="images/logo.png" alt="Desert Ironwoods Resort">
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="trails.html" class="active">Trails</a>
+        <a href="https://www.ironwoodsrentals.com" target="_blank" rel="noopener">Rentals</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <button id="menuToggle" class="hamburger" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
   </header>
 
-  <main>
+  <!-- ===================== MOBILE OVERLAY ===================== -->
+  <div id="mobileOverlay" class="mobile-overlay">
+    <nav class="mobile-nav">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="trails.html">Trails</a>
+      <a href="https://www.ironwoodsrentals.com" target="_blank" rel="noopener">Rentals</a>
+      <a href="contact.html">Contact</a>
+      <a href="contact.html" class="mobile-cta">Book Your Stay</a>
+    </nav>
+  </div>
 
-    <!-- LARGE MAP IMAGE SECTION -->
-    <section class="trails-map-hero">
-      <!-- Replace this image with your actual map image file -->
-      <img src="images/trails-map.jpg" alt="Trail Map Near Desert Ironwoods Resort" class="img-fluid w-100">
-    </section>
+  <!-- ===================== PAGE BANNER ===================== -->
+  <section class="page-banner">
+    <div class="page-banner-bg" style="background-image: url('images/Trails.png');"></div>
+    <div class="page-banner-overlay"></div>
+    <div class="page-banner-content">
+      <span class="label">Ocotillo Wells SVRA</span>
+      <h1 class="title">Trails &amp; Points of Interest</h1>
+    </div>
+  </section>
 
-    <!-- TRAILS INTRO / POINTS OF INTEREST -->
-    <section class="trails-intro py-5 text-center">
-      <div class="container">
-        <h1 class="fw-bold mb-3">Trails & Points of Interest</h1>
-        <p class="lead mx-auto" style="max-width: 800px;">
-          Explore some of the best riding and scenic spots around Desert Ironwoods Resort and
-          Ocotillo Wells SVRA. Use these locations as starting points when planning your next ride,
-          day trip, or sunset adventure.
-        </p>
-      </div>
-    </section>
+  <!-- ===================== INTERACTIVE MAP ===================== -->
+  <section class="trails-map-wrap">
 
-    <!-- POINTS OF INTEREST GRID -->
-    <section class="trails-poi py-4">
-      <div class="container">
-        <div class="row g-4">
-
-          <!-- POI 1 -->
-          <div class="col-md-4">
-            <div class="h-100 p-4 rounded shadow-sm bg-dark text-white">
-              <h3 class="h5 fw-bold mb-2">Blowsand Hill</h3>
-              <span class="badge bg-warning text-dark mb-2">Riding • Dunes</span>
-              <p class="mb-2">
-                One of the most popular dune areas in Ocotillo Wells, perfect for open riding,
-                hill climbs, and watching the sunset over the sand.
-              </p>
-              <p class="small mb-0">
-                Search: <strong>“Blowsand Hill Ocotillo Wells”</strong> in your maps or GPS.
-              </p>
-            </div>
-          </div>
-
-          <!-- POI 2 -->
-          <div class="col-md-4">
-            <div class="h-100 p-4 rounded shadow-sm bg-light">
-              <h3 class="h5 fw-bold mb-2">Pumpkin Patch</h3>
-              <span class="badge bg-secondary mb-2">Scenic • Family</span>
-              <p class="mb-2">
-                A unique geologic area with round “pumpkin” rock formations. Great for photos,
-                exploring on foot, and family rides.
-              </p>
-              <p class="small mb-0">
-                Search: <strong>“Pumpkin Patch Ocotillo Wells”</strong>.
-              </p>
-            </div>
-          </div>
-
-          <!-- POI 3 -->
-          <div class="col-md-4">
-            <div class="h-100 p-4 rounded shadow-sm bg-dark text-white">
-              <h3 class="h5 fw-bold mb-2">Shell Reef</h3>
-              <span class="badge bg-info text-dark mb-2">Riding • Scenic</span>
-              <p class="mb-2">
-                A high ridge made of ancient seashells with whoops, open lines, and great views
-                of the surrounding desert terrain.
-              </p>
-              <p class="small mb-0">
-                Search: <strong>“Shell Reef Ocotillo Wells”</strong>.
-              </p>
-            </div>
-          </div>
-
-          <!-- POI 4 -->
-          <div class="col-md-4">
-            <div class="h-100 p-4 rounded shadow-sm bg-light">
-              <h3 class="h5 fw-bold mb-2">Gas Domes</h3>
-              <span class="badge bg-secondary mb-2">Scenic • Adventure</span>
-              <p class="mb-2">
-                Bubbling mud pots and strange formations out in the open desert. A fun ride
-                destination if you’re exploring deeper into the area.
-              </p>
-              <p class="small mb-0">
-                Search: <strong>“Gas Domes Ocotillo Wells”</strong>.
-              </p>
-            </div>
-          </div>
-
-          <!-- POI 5 -->
-          <div class="col-md-4">
-            <div class="h-100 p-4 rounded shadow-sm bg-dark text-white">
-              <h3 class="h5 fw-bold mb-2">Desert Ironwoods Loop</h3>
-              <span class="badge bg-warning text-dark mb-2">From the Resort</span>
-              <p class="mb-2">
-                A popular loop starting right near the resort, giving you a mix of open desert
-                washes and scenic viewpoints without going too far out.
-              </p>
-              <p class="small mb-0">
-                Ask the office for recommended routes and current conditions.
-              </p>
-            </div>
-          </div>
-
-          <!-- POI 6 -->
-          <div class="col-md-4">
-            <div class="h-100 p-4 rounded shadow-sm bg-light">
-              <h3 class="h5 fw-bold mb-2">Borrego Springs Overlooks</h3>
-              <span class="badge bg-secondary mb-2">Scenic • Views</span>
-              <p class="mb-2">
-                Take a day ride toward Borrego Springs for incredible viewpoints, metal
-                sculptures, and wide desert vistas.
-              </p>
-              <p class="small mb-0">
-                Search: <strong>“Borrego Springs metal sculptures”</strong>.
-              </p>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- FOOTER -->
-  <footer class="text-white pt-5 footer-section">
-    <div class="container">
-      <div class="row align-items-start g-4">
-
-        <!-- Logo + short blurb -->
-        <div class="col-md-3">
-          <div class="footer-info">
-            <a href="index.html" class="footer-home-link">
-              <img src="images/logo.png" alt="Desert Ironwoods Resort Logo" class="footer-logo mb-2">
-            </a>
-            <h5 class="fw-bold mt-2">Desert Ironwoods Resort</h5>
-            <p class="mb-2">Your off-road oasis in the heart of Anza Borrego, just across from Ocotillo Wells SVRA.</p>
-            <a href="https://www.facebook.com/DesertIronwoodsResort/" target="_blank" class="facebook-icon">
-              <i class="bi bi-facebook"></i>
-            </a>
-          </div>
-        </div>
-
-        <!-- Quick Links -->
-        <div class="col-md-3">
-          <h6 class="fw-bold mb-3">Quick Links</h6>
-          <ul class="list-unstyled footer-links">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="about.html">About Us</a></li>
-            <li><a href="https://www.ironwoodsrentals.com" target="_blank">Rentals</a></li>
-            <li><a href="trails.html">Trails</a></li>
-            <li><a href="contact.html">Contact Us</a></li>
-          </ul>
-        </div>
-
-        <!-- Contact Info -->
-        <div class="col-md-3">
-          <h6 class="fw-bold mb-3">Contact</h6>
-          <p class="mb-1">
-            <strong>Phone:</strong>
-            <a href="tel:+17607675670" class="footer-contact-link">(760) 767-5670</a>
-          </p>
-          <p class="mb-1">
-            <strong>Email:</strong>
-            <a href="mailto:info@desertironwoods.com" class="footer-contact-link">info@desertironwoods.com</a>
-          </p>
-          <p class="mb-0">
-            <strong>Address:</strong><br>
-            <a 
-              href="https://www.google.com/maps/place/Desert+Ironwood+Resort/"
-              target="_blank"
-              class="footer-address"
-            >
-              4875 CA-78<br>Borrego Springs, CA 92004
-            </a>
-          </p>
-        </div>
-
-        <!-- Accurate Location Map -->
-        <div class="col-md-3">
-          <h6 class="fw-bold mb-3">Find Us</h6>
-          <div class="map-container-small">
-            <iframe
-              width="300"
-              height="200"
-              style="border:0;"
-              loading="lazy"
-              allowfullscreen
-              referrerpolicy="no-referrer-when-downgrade"
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3387.7306464289267!2d-116.18349!3d33.1492554!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80da24ffdd29ee65%3A0xea13b5c2aac27e27!2sDesert%20Ironwood%20Resort!5e0!3m2!1sen!2sus!4v1738800000000"
-            ></iframe>
-          </div>
-        </div>
-
-      </div>
+    <div class="trails-map-header" data-reveal>
+      <span class="label">Navigate the Desert</span>
+      <h2 class="title">Explore the Area</h2>
+      <p class="subtitle">
+        Click any marker on the map to learn more about that location.
+        Over 80,000 acres of off-road terrain accessible from Desert Ironwoods.
+      </p>
     </div>
 
-    <div class="bg-dark text-center py-3 mt-4">
-      <p class="mb-0">&copy; 2025 Desert Ironwoods Resort. All rights reserved.</p>
+    <!-- Map container (position:relative so panel overlays it) -->
+    <div class="map-and-panel-wrap" style="position: relative;">
+
+      <!-- Tile Layer Toggle -->
+      <div class="map-tile-toggle">
+        <button class="map-tile-btn active" id="btnSatellite">Satellite</button>
+        <button class="map-tile-btn" id="btnTopo">Terrain</button>
+      </div>
+
+      <!-- The Map -->
+      <div id="trailsMap"></div>
+
+      <!-- POI Side Panel / Bottom Sheet -->
+      <div id="poiPanel" class="poi-panel">
+        <button class="poi-panel-close" id="closePoi" aria-label="Close">
+          <i class="bi bi-x"></i>
+        </button>
+        <div class="poi-panel-img-placeholder" id="poiImgWrap">
+          <i class="bi bi-geo-alt"></i>
+        </div>
+        <div class="poi-panel-body">
+          <span class="poi-panel-tag" id="poiTag"></span>
+          <h3 id="poiName"></h3>
+          <div class="poi-meta-row">
+            <div class="poi-difficulty">
+              <span class="poi-difficulty-label">Difficulty</span>
+              <div class="difficulty-dots" id="poiDots"></div>
+            </div>
+            <div class="poi-distance-wrap">
+              <span class="poi-distance" id="poiDistance"></span>
+              <span class="poi-drive-time" id="poiDriveTime"></span>
+            </div>
+          </div>
+          <p class="poi-panel-desc" id="poiDesc"></p>
+          <div class="poi-panel-tip" id="poiTip"></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================== POI CARDS GRID ===================== -->
+  <section class="trails-poi-section">
+    <div class="trails-poi-inner">
+
+      <div class="poi-header" data-reveal>
+        <span class="label">All Locations</span>
+        <h2 class="title">Points of Interest</h2>
+        <p class="subtitle">
+          A full breakdown of every marked location. Click a card to see it on the map.
+        </p>
+      </div>
+
+      <div class="poi-grid" id="poiCardGrid">
+        <!-- Cards are generated by JS to stay in sync with map data -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================== CTA ===================== -->
+  <section class="cta-strip">
+    <div data-reveal>
+      <span class="label">Gear Up</span>
+      <h2 class="title">Don't Have a Machine?<br>We've Got You Covered</h2>
+      <p class="subtitle">
+        Rent a Polaris RZR from Ironwoods Off-Road Rentals and hit every one
+        of these spots on the same trip.
+      </p>
+    </div>
+    <div class="cta-actions" style="margin-top: 36px;" data-reveal data-delay="2">
+      <a href="https://www.ironwoodsrentals.com" target="_blank" rel="noopener" class="btn-orange">Book a Rental</a>
+      <a href="contact.html" class="btn-ghost">Book Your Stay</a>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="index.html">
+          <img src="images/logo.png" alt="Desert Ironwoods Resort">
+        </a>
+        <p>Your off-road oasis in the heart of Anza Borrego, just across from Ocotillo Wells SVRA.</p>
+        <div class="footer-social">
+          <a href="https://www.facebook.com/DesertIronwoodsResort/" target="_blank" rel="noopener" aria-label="Facebook">
+            <i class="bi bi-facebook"></i>
+          </a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h6>Quick Links</h6>
+        <ul class="footer-nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="trails.html">Trails</a></li>
+          <li><a href="https://www.ironwoodsrentals.com" target="_blank" rel="noopener">Rentals</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h6>Contact</h6>
+        <div class="footer-contact-row">
+          <i class="bi bi-telephone-fill"></i>
+          <a href="tel:+17607675670">(760) 767-5670</a>
+        </div>
+        <div class="footer-contact-row">
+          <i class="bi bi-envelope-fill"></i>
+          <a href="mailto:info@desertironwoods.com">info@desertironwoods.com</a>
+        </div>
+        <div class="footer-contact-row">
+          <i class="bi bi-geo-alt-fill"></i>
+          <a href="https://www.google.com/maps/place/Desert+Ironwood+Resort/" target="_blank" rel="noopener">
+            4875 CA-78<br>Borrego Springs, CA 92004
+          </a>
+        </div>
+      </div>
+      <div class="footer-col footer-find-us">
+        <h6>Find Us</h6>
+        <div class="footer-map">
+          <iframe loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3387.7306464289267!2d-116.18349!3d33.1492554!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80da24ffdd29ee65%3A0xea13b5c2aac27e27!2sDesert%20Ironwood%20Resort!5e0!3m2!1sen!2sus!4v1738800000000">
+          </iframe>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 Desert Ironwoods Resort. All rights reserved.</p>
+      <p>4875 CA-78, Borrego Springs, CA 92004</p>
     </div>
   </footer>
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="script.js"></script>
+  <script>
+  /* ============================================================
+     TRAILS MAP — Points of Interest Data
+     Adjust lat/lng coordinates as needed for accuracy.
+     difficulty: 1=easy, 2=moderate, 3=hard
+     type: 'riding' | 'scenic' | 'family' | 'adventure' | 'resort'
+  ============================================================ */
+  const POIS = [
+    {
+      id: 'resort',
+      name: 'Desert Ironwoods Resort',
+      lat: 33.1493,
+      lng: -116.1835,
+      type: 'resort',
+      tagLabel: 'Home Base',
+      tagClass: 'tag-resort',
+      difficulty: 0,
+      description: 'Your base camp for the entire Ocotillo Wells experience. Poolside rooms, RV hookups, on-site store, and direct access to 80,000+ acres of off-road terrain right across CA-78.',
+      tip: '<i class="bi bi-pin-map-fill"></i> 4875 CA-78, Borrego Springs, CA 92004',
+      isResort: true,
+      distance: 'Starting point',
+      img: 'images/hotel.png'
+    },
+    {
+      id: 'blowsand',
+      name: 'Blowsand Hill',
+      lat: 33.160455909844366,
+      lng: -116.15642292842641,
+      type: 'riding',
+      tagLabel: 'Riding · Dunes',
+      tagClass: 'tag-riding',
+      difficulty: 2,
+      description: 'One of the most iconic dune areas in Ocotillo Wells SVRA. Easy to reach from the resort but the hill itself is no joke — serious climbs, open dune riding, and incredible views especially at sunset.',
+      tip: '<i class="bi bi-search"></i> Search <strong>"Blowsand Hill Ocotillo Wells"</strong> on Google Maps or GPS.',
+      distance: '~2 mi from resort',
+      driveTime: '~5 min by vehicle',
+      img: 'images/blowsand.jpg',
+      waypoints: [[33.155676428047855, -116.15446726796125]]
+    },
+    {
+      id: 'devilslide',
+      name: 'Devil Slide',
+      lat: 33.17906345995296,
+      lng: -116.11007889161502,
+      type: 'riding',
+      tagLabel: 'Riding · Trail',
+      tagClass: 'tag-riding',
+      difficulty: 1,
+      description: 'A dramatic 200-foot granite formation with something for every skill level — gentle sandy slopes on the south side for beginners and serious technical climbs higher up. Historic gold mine shafts line the mountainside, making it as interesting to explore as it is to ride.',
+      tip: '<i class="bi bi-search"></i> Search <strong>"Devil Slide Ocotillo Wells"</strong> on your GPS.',
+      img: 'images/devil-slide.jpeg',
+      distance: '~6 mi from resort',
+      driveTime: '~12 min by vehicle',
+      imgPosition: 'top',
+      waypoints: [[33.17772439466922, -116.10914834187764]]
+    },
+    {
+      id: 'shellreef',
+      name: 'Shell Reef',
+      lat: 33.18850843742066,
+      lng: -116.06827363900402,
+      type: 'riding',
+      tagLabel: 'Riding · Scenic',
+      tagClass: 'tag-riding',
+      difficulty: 3,
+      description: 'A ridge made entirely of ancient seashells with serious whoops, technical lines, and sweeping 360° views of the desert floor. A must-ride for experienced riders.',
+      tip: '<i class="bi bi-search"></i> Search <strong>"Shell Reef Ocotillo Wells"</strong> on your GPS.',
+      distance: '~9 mi from resort',
+      driveTime: '~20 min by vehicle',
+      img: 'images/shell-reef.jpeg'
+    },
+    {
+      id: 'pumpkin',
+      name: 'Pumpkin Patch',
+      lat: 33.22295535148285,
+      lng: -116.0691183837996,
+      type: 'family',
+      tagLabel: 'Scenic · Family',
+      tagClass: 'tag-family',
+      difficulty: 1,
+      description: 'A fascinating geologic area covered in round, pumpkin-shaped rock formations. Great for photos, exploring on foot, and easy trail riding. A uniquely cool stop in the middle of the desert.',
+      tip: '<i class="bi bi-search"></i> Search <strong>"Pumpkin Patch Ocotillo Wells"</strong> on your GPS.',
+      distance: '~11 mi from resort',
+      driveTime: '~25 min by vehicle',
+      img: 'images/Trails.png',
+      tracedRoute: [[-116.08224121400644,33.186099951478795],[-116.08372516501379,33.18880227943704],[-116.09023249869139,33.19299519265381],[-116.09324372798346,33.19591134151089],[-116.09363520963163,33.19736703858763],[-116.09122764838835,33.2002535117294],[-116.086714212432,33.2017788343468],[-116.0858004692702,33.20275746202171],[-116.08717896788491,33.20392308754094],[-116.089392723631,33.20441047006749],[-116.09023593389976,33.20554371385181],[-116.08928819355226,33.20735703150457],[-116.08926724200705,33.2083274742441],[-116.08857126288127,33.20942658468388],[-116.08806361712189,33.20968023844044],[-116.08775728667266,33.21011282214741],[-116.08679186586414,33.21061149951328],[-116.08686608423571,33.211048237136396],[-116.08784518027954,33.212450099590555],[-116.0883368233663,33.21390701150521],[-116.08796696291373,33.21449589480085],[-116.08685498109617,33.21643272688061],[-116.08690273898932,33.217394203851],[-116.08632864698382,33.21807759460498],[-116.08506649835414,33.21913453832204],[-116.08469992147297,33.2193305256079],[-116.08412989909456,33.219236116403565],[-116.0832247002709,33.219589251396556],[-116.08242062018273,33.21994389583172],[-116.08207375611542,33.220013975200956],[-116.08147637731533,33.22019795817761],[-116.08047887373374,33.220375061465845],[-116.07984306579704,33.220306689104916],[-116.07820210322575,33.22037282853779],[-116.07780277570063,33.22101476310617],[-116.07643599625209,33.220860984166876],[-116.07538365326337,33.22008832971534],[-116.07322682953944,33.22066863622565],[-116.07184730529261,33.2208010263397],[-116.07146192491106,33.22131333810239],[-116.07235228980451,33.222222287504124],[-116.07200105400827,33.223008752053204],[-116.07064174237681,33.22387877681159],[-116.0699724378897,33.22396245794536],[-116.06868085390687,33.223828900475254],[-116.06865553231393,33.22332154777607]]
+    },
+    {
+      id: 'gasdomes',
+      name: 'Gas Domes',
+      lat: 33.179178635268045,
+      lng: -115.95614064523899,
+      type: 'adventure',
+      tagLabel: 'Scenic · Adventure',
+      tagClass: 'tag-adventure',
+      difficulty: 1,
+      description: 'Active mud pots and strange bubbling geological formations sitting out in the open desert. Easy to reach but far out — a great destination if you\'re pushing deeper into the SVRA for a full day ride.',
+      tip: '<i class="bi bi-search"></i> Search <strong>"Gas Domes Ocotillo Wells"</strong> — best with a GPS, it\'s a haul out there.',
+      distance: '~18 mi from resort',
+      driveTime: '~40 min by vehicle',
+      img: 'images/gas-domes.jpg',
+      tracedRoute: [[-116.06748705209436,33.188375094826725],[-116.06688050823807,33.18849961158284],[-116.06577046094814,33.18892730776727],[-116.06516383802195,33.18907966033534],[-116.06441362318408,33.18888095310602],[-116.06323437919713,33.188921476669435],[-116.06256544558767,33.18892730776864],[-116.06199722852324,33.188781845147176],[-116.06040909515333,33.1888182955275],[-116.05874017234139,33.18933951953903],[-116.05791186752077,33.18933415081082],[-116.05710240132672,33.18951923975419],[-116.0565645541394,33.18961712430557],[-116.05559104139044,33.18954408673217],[-116.05507151083872,33.18943899784385],[-116.0543827572244,33.18917539144263],[-116.05349245323285,33.18922841950017],[-116.05307845800343,33.18913627201435],[-116.05267606921441,33.18884731652716],[-116.05216275752099,33.18872926455546],[-116.05169325644027,33.18869391276003],[-116.05057451841068,33.187955187851145],[-116.04978915274265,33.18751302019818],[-116.0485215095625,33.18741287528782],[-116.04728962691603,33.18716168101433],[-116.04651454417431,33.18688288366451],[-116.04544690206112,33.18649564295336],[-116.04442333160017,33.18651450633655],[-116.0434013386381,33.18607438711288],[-116.04271692653202,33.185544171637375],[-116.04209173032785,33.185195121904684],[-116.04075132616751,33.18472370601164],[-116.03970524193161,33.18422588722716],[-116.03853066108903,33.183419685699064],[-116.03823661537635,33.18333867193296],[-116.0375631254883,33.183517853207775],[-116.03709356961886,33.1837282720053],[-116.03632701279182,33.18355366168018],[-116.03482934340224,33.182882081292476],[-116.03456664152493,33.183490174722294],[-116.03424466634343,33.1838833520286],[-116.0337033352724,33.184153826812036],[-116.03315580080137,33.18434968477848],[-116.03226143165446,33.184798457812974],[-116.03145392429475,33.18515665465553],[-116.03035273436093,33.1856798228939],[-116.02950988661007,33.18602218428725],[-116.0286957953148,33.18639210929804],[-116.02789119711177,33.18657881402231],[-116.02733934372216,33.18665625480223],[-116.02638880941387,33.186583944808774],[-116.02576273336368,33.18655031696535],[-116.02503841533954,33.18671857923526],[-116.02372689513291,33.18718610161481],[-116.02257341680155,33.187683081122174],[-116.0218268630108,33.187900740101426],[-116.02096414774878,33.18792552193891],[-116.01983340499541,33.18747417064654],[-116.01938883362229,33.187220415508804],[-116.0186077906286,33.18684683937349],[-116.01735263403516,33.186635171286454],[-116.01562570878593,33.186358872030894],[-116.01489943841642,33.18615982946187],[-116.01370145289438,33.18601232962101],[-116.01222720797222,33.185674526675186],[-116.00942107727435,33.18493478851258],[-116.00843935143243,33.18454577590619],[-116.0069934062798,33.18400660918287],[-116.00612272961453,33.183976402902616],[-116.00526159693715,33.183573156398],[-116.00462579108228,33.18327904435715],[-116.00342473558939,33.182635333800675],[-116.00094886918943,33.18145969531099],[-115.99971174683633,33.181060908800106],[-115.9979536638046,33.18000575223219],[-115.99672750937775,33.17966708500532],[-115.99502784832386,33.17901541443739],[-115.99402487206189,33.17980469528315],[-115.99368681734745,33.180467506525076],[-115.99311704450378,33.18079474726555],[-115.99290314146985,33.18191392380949],[-115.99209431329565,33.18316618000341],[-115.99066627304856,33.18390597120687],[-115.9889953770543,33.18521130686143],[-115.98741768765636,33.186031764670275],[-115.98463036035648,33.187250113637816],[-115.98288923539369,33.187855609793075],[-115.98123926406012,33.18758831855756],[-115.98035577210263,33.1876444920951],[-115.97865695900393,33.188188305744916],[-115.9777740055733,33.189163127034405],[-115.97690967999887,33.18954314139819],[-115.97649781200465,33.18997893860467],[-115.97593846206537,33.190193259791954],[-115.9750771063284,33.190786307899415],[-115.97455255117622,33.19090030206854],[-115.97360678631732,33.19093043016255],[-115.97303212432693,33.19071806041988],[-115.97210240336817,33.19057935622507],[-115.97148207080407,33.19009243106974],[-115.97104714700663,33.189906450092565],[-115.96663712089959,33.18602442324878],[-115.96151515487668,33.18469000512587],[-115.95927465453246,33.182323852235825],[-115.95868290755645,33.18190135796304],[-115.95766072421267,33.180711021325706],[-115.95659575147212,33.18009035873453],[-115.95637312046122,33.17974095062158]]
+    }
+  ];
+
+  /* ============================================================
+     DIFFICULTY DOTS HELPER
+  ============================================================ */
+  function buildDots(level, type) {
+    if (level === 0) return '<span style="color:var(--text-muted);font-size:0.8rem;">N/A</span>';
+    let colorClass = level === 1 ? 'easy' : level === 2 ? 'moderate' : 'hard';
+    let html = '';
+    for (let i = 1; i <= 3; i++) {
+      html += `<div class="difficulty-dot ${i <= level ? 'filled ' + colorClass : ''}"></div>`;
+    }
+    return html;
+  }
+
+  /* ============================================================
+     GENERATE POI CARDS
+  ============================================================ */
+  const cardGrid = document.getElementById('poiCardGrid');
+  POIS.forEach((poi, i) => {
+    const delay = (i % 3) + 1;
+    cardGrid.innerHTML += `
+      <div class="poi-card" data-reveal data-delay="${delay}" style="cursor:pointer;" onclick="focusPoi('${poi.id}')">
+        <div class="poi-card-header">
+          <span class="poi-tag ${poi.tagClass}">${poi.tagLabel}</span>
+          ${poi.distance ? `<span class="poi-card-distance">${poi.distance}</span>` : ''}
+        </div>
+        <h3>${poi.name}</h3>
+        <p>${poi.description.substring(0, 110)}…</p>
+        <p class="poi-search-tip">${poi.tip}</p>
+      </div>
+    `;
+  });
+
+  /* ============================================================
+     INIT MAP
+  ============================================================ */
+  const map = L.map('trailsMap', {
+    center: [33.175, -116.120],
+    zoom: 10,
+    zoomSnap: 0.5,
+    zoomControl: true
+  });
+
+  // Tile layers
+  const satellite = L.tileLayer(
+    'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+    { attribution: 'Tiles &copy; Esri, Maxar, Earthstar Geographics', maxZoom: 19 }
+  );
+
+  const topo = L.tileLayer(
+    'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',
+    { attribution: 'Tiles &copy; Esri, HERE, DeLorme, Intermap', maxZoom: 19 }
+  );
+
+  satellite.addTo(map);
+
+  // Tile toggle
+  document.getElementById('btnSatellite').addEventListener('click', () => {
+    map.removeLayer(topo);
+    satellite.addTo(map);
+    document.getElementById('btnSatellite').classList.add('active');
+    document.getElementById('btnTopo').classList.remove('active');
+  });
+
+  document.getElementById('btnTopo').addEventListener('click', () => {
+    map.removeLayer(satellite);
+    topo.addTo(map);
+    document.getElementById('btnTopo').classList.add('active');
+    document.getElementById('btnSatellite').classList.remove('active');
+  });
+
+  /* ============================================================
+     CUSTOM MARKER ICONS
+  ============================================================ */
+  function createIcon(poi) {
+    const size   = poi.isResort ? 44 : 36;
+    const iconClass = poi.isResort ? 'bi-house-fill' : getIconClass(poi.type);
+    return L.divIcon({
+      className: '',
+      html: `
+        <div class="custom-marker ${poi.isResort ? 'resort' : ''}" style="width:${size}px;height:${size}px;">
+          <i class="bi ${iconClass}" style="font-size:${poi.isResort ? 18 : 13}px;transform:rotate(45deg);color:white;"></i>
+        </div>
+      `,
+      iconSize:   [size, size],
+      iconAnchor: [size / 2, size],
+      popupAnchor:[0, -size]
+    });
+  }
+
+  function getIconClass(type) {
+    const map = {
+      riding:    'bi-flag-fill',
+      scenic:    'bi-binoculars-fill',
+      family:    'bi-people-fill',
+      adventure: 'bi-exclamation-circle-fill',
+      resort:    'bi-star-fill'
+    };
+    return map[type] || 'bi-geo-alt-fill';
+  }
+
+  /* ============================================================
+     ADD MARKERS
+  ============================================================ */
+  const markerMap = {};
+
+  POIS.forEach(poi => {
+    const marker = L.marker([poi.lat, poi.lng], { icon: createIcon(poi) }).addTo(map);
+    markerMap[poi.id] = marker;
+    marker.on('click', () => openPanel(poi));
+  });
+
+  // Auto-fit map to show all POIs with padding
+  const allLatLngs = POIS.map(p => [p.lat, p.lng]);
+  map.fitBounds(allLatLngs, { padding: [50, 50], maxZoom: 11 });
+  map.setZoom(map.getZoom() + 2.5);
+
+  /* ============================================================
+     POI PANEL LOGIC
+  ============================================================ */
+  const panel   = document.getElementById('poiPanel');
+  const closBtn = document.getElementById('closePoi');
+
+  function openPanel(poi) {
+    document.getElementById('poiTag').className  = `poi-panel-tag ${poi.tagClass}`;
+    document.getElementById('poiTag').textContent = poi.tagLabel;
+    document.getElementById('poiName').textContent = poi.name;
+    document.getElementById('poiDots').innerHTML  = buildDots(poi.difficulty, poi.type);
+    document.getElementById('poiDistance').textContent = poi.distance || '';
+    const dtEl = document.getElementById('poiDriveTime');
+    dtEl.textContent = poi.driveTime || '';
+    dtEl.style.display = poi.driveTime ? '' : 'none';
+    document.getElementById('poiDesc').textContent = poi.description;
+    document.getElementById('poiTip').innerHTML   = poi.tip;
+
+    // Image
+    document.getElementById('poiImgWrap').innerHTML = poi.img
+      ? `<img src="${poi.img}" class="poi-panel-img poi-img-${poi.id}" alt="${poi.name}" style="object-fit:cover; object-position:${poi.imgPosition || 'center'};">`
+      : `<div class="poi-panel-img-placeholder"><i class="bi bi-image" style="font-size:2.5rem;color:rgba(255,122,0,0.15);"></i></div>`;
+
+    panel.classList.add('open');
+    drawRoute(poi);
+  }
+
+  closBtn.addEventListener('click', () => { panel.classList.remove('open'); clearRoute(); });
+  map.on('click', () => { panel.classList.remove('open'); clearRoute(); });
+
+  /* ============================================================
+     FOCUS POI FROM CARD CLICK
+  ============================================================ */
+  /* ============================================================
+     DIRT ROAD ROUTING — OSRM (test: resort → blowsand)
+     Uses car profile which follows dirt tracks in SVRA area
+  ============================================================ */
+  const RESORT = POIS.find(p => p.id === 'resort');
+  let activeRouteLine = null;
+
+  // Track all drawn route layers so we can remove them together
+  let routeLayers = [];
+
+  function clearRoute() {
+    routeLayers.forEach(l => map.removeLayer(l));
+    routeLayers = [];
+  }
+
+  async function drawRoute(toPoi) {
+    clearRoute();
+    if (toPoi.isResort) return;
+
+    const waypoints = toPoi.waypoints || [];
+
+    try {
+      if (toPoi.tracedRoute) {
+        // OSRM from resort to first traced point, then exact traced path
+        const firstPt = toPoi.tracedRoute[0];
+        const osrmUrl = `https://router.project-osrm.org/route/v1/car/${RESORT.lng},${RESORT.lat};${firstPt[0]},${firstPt[1]}?overview=full&geometries=geojson`;
+        const res  = await fetch(osrmUrl);
+        const data = await res.json();
+        if (data.routes && data.routes.length > 0) {
+          const roadCoords = data.routes[0].geometry.coordinates.map(c => [c[1], c[0]]);
+          routeLayers.push(L.polyline(roadCoords, { color: '#ff7a00', weight: 4, opacity: 0.85, dashArray: '10, 6', lineJoin: 'round' }).addTo(map));
+        }
+        // Draw the exact traced path
+        const tracedCoords = toPoi.tracedRoute.map(c => [c[1], c[0]]);
+        routeLayers.push(L.polyline(tracedCoords, { color: '#ff7a00', weight: 4, opacity: 0.85, dashArray: '10, 6', lineJoin: 'round' }).addTo(map));
+
+      } else if (toPoi.manualRoute) {
+        // Pure straight-line segments — no OSRM, no paved roads
+        const allPoints = [
+          [RESORT.lat, RESORT.lng],
+          ...waypoints,
+          [toPoi.lat, toPoi.lng]
+        ];
+        const line = L.polyline(allPoints, {
+          color: '#ff7a00',
+          weight: 4,
+          opacity: 0.85,
+          dashArray: '10, 6',
+          lineJoin: 'round'
+        }).addTo(map);
+        routeLayers.push(line);
+
+      } else {
+        // OSRM for paved portion, straight cut for off-road section
+        const roadEnd = waypoints.length > 0
+          ? waypoints[waypoints.length - 1]
+          : [toPoi.lat, toPoi.lng];
+
+        const allStops = [
+          `${RESORT.lng},${RESORT.lat}`,
+          ...waypoints.slice(0, -1).map(w => `${w[1]},${w[0]}`),
+          `${roadEnd[1]},${roadEnd[0]}`
+        ].join(';');
+
+        const url = `https://router.project-osrm.org/route/v1/car/${allStops}?overview=full&geometries=geojson`;
+        const res  = await fetch(url);
+        const data = await res.json();
+
+        if (data.routes && data.routes.length > 0) {
+          const coords = data.routes[0].geometry.coordinates.map(c => [c[1], c[0]]);
+          const distKm = (data.routes[0].distance / 1000).toFixed(1);
+          const mins   = Math.round(data.routes[0].duration / 60);
+
+          const roadLine = L.polyline(coords, {
+            color: '#ff7a00',
+            weight: 4,
+            opacity: 0.85,
+            dashArray: '10, 6',
+            lineJoin: 'round'
+          }).addTo(map);
+          routeLayers.push(roadLine);
+
+          if (waypoints.length > 0) {
+            const offRoadLine = L.polyline(
+              [roadEnd, [toPoi.lat, toPoi.lng]],
+              { color: '#ff7a00', weight: 4, opacity: 0.85, dashArray: '4, 8', lineJoin: 'round' }
+            ).addTo(map);
+            routeLayers.push(offRoadLine);
+          }
+
+          const tipEl = document.getElementById('poiTip');
+          tipEl.innerHTML += `<br><br><i class="bi bi-signpost-split-fill" style="color:var(--orange);"></i>&nbsp; <strong>${distKm} km</strong> from resort &nbsp;·&nbsp; ~${mins} min by vehicle`;
+        }
+      }
+    } catch(e) {
+      console.warn('Route fetch failed:', e);
+    }
+  }
+
+  window.focusPoi = function(id) {
+    const poi = POIS.find(p => p.id === id);
+    if (!poi) return;
+    map.flyTo([poi.lat, poi.lng], 13, { duration: 1.2 });
+    openPanel(poi);
+    // Scroll map into view on mobile
+    document.getElementById('trailsMap').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  };
+  </script>
 </body>
 </html>

@@ -3,277 +3,323 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>About Us - Desert Ironwoods Resort</title>
+  <meta name="description" content="Learn about Desert Ironwoods Resort — a family-owned off-road oasis in Anza Borrego with poolside rooms, RV park, on-site store, and off-road rentals." />
+  <title>About Us — Desert Ironwoods Resort</title>
 
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
-  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
 </head>
-
 <body class="subpage">
 
-<!-- HEADER (unchanged across site) -->
-<header>
-  <nav class="navbar navbar-expand-lg" id="mainNav">
-    <div class="container-fluid">
-
-      <a class="navbar-brand" href="index.html">
-        <img src="images/logo.png" alt="Logo" class="logo-img">
+  <!-- ===================== NAVBAR ===================== -->
+  <header id="mainNav">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <img src="images/logo.png" alt="Desert Ironwoods Resort">
       </a>
-
-      <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-        <span class="navbar-toggler-icon"></span>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html" class="active">About</a>
+        <a href="trails.html">Trails</a>
+        <a href="https://www.ironwoodsrentals.com" target="_blank" rel="noopener">Rentals</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <button id="menuToggle" class="hamburger" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
       </button>
-
-      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
-        <ul class="navbar-nav align-items-center">
-
-          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
-          <li class="nav-item"><a class="nav-link active" href="about.html">About</a></li>
-          <li class="nav-item"><a class="nav-link" href="trails.html">Trails</a></li>
-          <li class="nav-item"><a class="nav-link" href="https://www.ironwoodsrentals.com">Rentals</a></li>
-
-                    <!-- Store button ONLY (larger icon, no profile icon) -->
-<li class="nav-item nav-separator icon-link">
-  <a class="nav-link p-0" href="store.html" aria-label="Store">
-    <span class="icon-bag">
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        width="36" height="44"         
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2.2"             
-        stroke-linecap="round"
-        stroke-linejoin="round"
-      >
-        <path d="M6 8h12l-1 11H7L6 8z" />
-        <path d="M8.5 8V6a3.5 3.5 0 0 1 7 0v2" />
-      </svg>
-    </span>
-  </a>
-</li>
-
-        </ul>
-      </div>
-
     </div>
-  </nav>
-</header>
+  </header>
 
-<main>
-
- <section class="about-title-section text-center py-5">
-  <div class="container">
-    <h1 class="about-title">About Desert Ironwoods Resort</h1>
-    <p class="about-subtitle">
-      A family-owned desert oasis designed for riders and travelers.
-    </p>
+  <!-- ===================== MOBILE OVERLAY ===================== -->
+  <div id="mobileOverlay" class="mobile-overlay">
+    <nav class="mobile-nav">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="trails.html">Trails</a>
+      <a href="https://www.ironwoodsrentals.com" target="_blank" rel="noopener">Rentals</a>
+      <a href="contact.html">Contact</a>
+      <a href="contact.html" class="mobile-cta">Book Your Stay</a>
+    </nav>
   </div>
-</section>
 
-
-<!-- ============================
-     SECTION 1 — BANNER IMAGE ONLY
-=============================== -->
-<section class="about-banner-image">
-  <img src="images/desert.jpg" alt="Desert Banner">
-</section>
-
-<!-- ============================
-     SECTION 1 — TEXT BELOW BANNER
-=============================== -->
-<section class="about-banner-text-section text-center py-5">
-  <div class="container">
-    <h2 class="fw-bold mb-3">Our Desert Legacy</h2>
-
-    <p class="about-banner-text">
-      Desert Ironwoods Resort was built from the ground up by a family who has lived,
-      explored, and ridden the Anza Borrego desert for generations.
-    </p>
-
-    <p class="about-banner-text mt-3">
-      We created this resort for riders, adventurers, families, and anyone seeking a peaceful
-      escape surrounded by wide open desert sky, mountain silhouettes, and endless trails.
-    </p>
-
-    <p class="about-banner-text mt-3">
-      With the Ocotillo Wells SVRA across the road and Borrego Springs minutes away,
-      our location is the perfect balance of convenience and desert beauty.
-    </p>
-  </div>
-</section>
-
-
-
-  <!-- SECTION 2 – MOTEL & POOL (IMAGE RIGHT) -->
-  <section class="about-split-section py-5 bg-light">
-    <div class="container">
-      <div class="row align-items-center g-5 flex-md-row-reverse">
-
-        <div class="col-md-6">
-         <img src="images/desert.jpg" class="about-split-img" alt="Desert Image">
-
-        </div>
-
-        <div class="col-md-6">
-          <h2 class="fw-bold mb-3">Motel & Pool</h2>
-          <p>
-            Cool off after a long day in the sun or relax in a quiet, air-conditioned room.
-            The poolside setting is designed for pure comfort and easy relaxation.
-          </p>
-        </div>
-
-      </div>
+  <!-- ===================== PAGE BANNER ===================== -->
+  <section class="page-banner">
+    <div class="page-banner-bg" style="background-image: url('images/desert.jpg');"></div>
+    <div class="page-banner-overlay"></div>
+    <div class="page-banner-content">
+      <span class="label">Our Story</span>
+      <h1 class="title">About Desert Ironwoods</h1>
     </div>
   </section>
 
-  <!-- SECTION 3 – STORE (IMAGE LEFT) -->
-  <section class="about-split-section py-5">
-    <div class="container">
-      <div class="row align-items-center g-5">
-
-        <div class="col-md-6">
-          <img src="images/desert.jpg" class="about-split-img" alt="Desert Image">
-
-        </div>
-
-        <div class="col-md-6">
-         <h2 class="fw-bold mb-3">On-Site Store</h2>
-<p>
-  Our on-site store carries snacks, drinks, goggles, towels, resort apparel and more —
-  everything you need without ever leaving the property.
-</p>
-
-<p class="mt-3">
-  We also offer an <strong>Online Store</strong> where you can purchase official
-  Desert Ironwoods Resort merchandise anytime.
-</p>
-
-<a href="store.html" class="btn-online-store mt-3">Visit Online Store</a>
-
-        </div>
-
-      </div>
+  <!-- ===================== STORY SECTION ===================== -->
+  <section class="about-story">
+    <div class="about-story-inner" data-reveal>
+      <span class="label">Our Desert Legacy</span>
+      <h2 class="title">Built by Riders,<br>for Riders</h2>
+      <div class="divider"></div>
+      <p class="subtitle">
+        Desert Ironwoods Resort was built from the ground up by a family who has lived,
+        explored, and ridden the Anza Borrego desert for generations.
+      </p>
+      <p class="subtitle" style="margin-top: 16px;">
+        We created this resort for riders, adventurers, families, and anyone seeking a peaceful
+        escape surrounded by wide open desert sky, mountain silhouettes, and endless trails.
+        With Ocotillo Wells SVRA across the road and Borrego Springs minutes away, our location
+        is the perfect balance of convenience and desert beauty.
+      </p>
     </div>
   </section>
 
-  <!-- SECTION 4 – RV PARK (IMAGE RIGHT) -->
-  <section class="about-split-section py-5 bg-light">
-    <div class="container">
-      <div class="row align-items-center g-5 flex-md-row-reverse">
+  <!-- ===================== SPLIT: MOTEL & POOL ===================== -->
+  <section class="about-split bg-dark2">
+    <div class="about-split-inner">
 
-        <div class="col-md-6">
-          <img src="images/desert.jpg" class="about-split-img" alt="Desert Image">
-
-        </div>
-
-        <div class="col-md-6">
-          <h2 class="fw-bold mb-3">RV Park</h2>
-          <p>
-            With clean hookups, wide access lanes, and a perfect location across from Ocotillo Wells,
-            our RV park is ideal for long weekends or week-long riding trips.
-          </p>
-        </div>
-
+      <div data-reveal="left">
+        <img src="images/hotel.png" alt="Solar-heated pool at Desert Ironwoods">
       </div>
-    </div>
-  </section>
 
-  <!-- SECTION 5 – HOURS (NO IMAGE) -->
-<section class="about-hours-accent py-5">
-  <div class="container">
-    <div class="hours-accent-card">
-
-      <div class="accent-bar"></div>
-
-      <div class="hours-accent-content">
-
-        <h2>Hours & Location</h2>
-
-        <ul>
-          <li><strong>Mon–Fri:</strong> 8 AM – 10 PM</li>
-          <li><strong>Saturday:</strong> 9 AM – 11 PM</li>
-          <li><strong>Sunday:</strong> 9 AM – 9 PM</li>
-        </ul>
-
-        <p class="accent-address">
-          <a href="https://www.google.com/maps/place/Desert+Ironwood+Resort/" target="_blank">
-            4875 CA-78, Borrego Springs, CA 92004
-          </a>
+      <div class="about-split-text" data-reveal="right">
+        <span class="label">Stay With Us</span>
+        <h2 class="title">12-Room Motel &amp; Pool</h2>
+        <p>
+          Our 12-room motel offers air-conditioned comfort right on the property.
+          Downstairs rooms have direct pool access, while upstairs rooms feature
+          private balconies with sweeping desert views.
         </p>
-
+        <p>
+          The solar-heated pool is open year-round for both hotel guests and
+          RV park residents — the perfect reward after a full day on the trails.
+        </p>
+        <div style="margin-top: 24px; display: flex; flex-direction: column; gap: 8px;">
+          <div style="display:flex; justify-content:space-between; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.07); font-size: 0.92rem;">
+            <span style="color: var(--text-muted);">Standard Room</span>
+            <span style="color: var(--white); font-weight: 600;">$159.95 / night</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.07); font-size: 0.92rem;">
+            <span style="color: var(--text-muted);">Deluxe Room</span>
+            <span style="color: var(--white); font-weight: 600;">$169.95 / night</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.07); font-size: 0.92rem;">
+            <span style="color: var(--text-muted);">Family Suite</span>
+            <span style="color: var(--white); font-weight: 600;">$199.95 / night</span>
+          </div>
+          <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 8px;">Check-in 2:00 PM · Check-out 11:00 AM · 2-night minimum · Free morning coffee</p>
+        </div>
+        <a href="contact.html" class="btn-orange" style="margin-top: 24px;">Book a Room</a>
       </div>
 
     </div>
-  </div>
-</section>
+  </section>
 
+  <!-- ===================== SPLIT: RV PARK ===================== -->
+  <section class="about-split bg-sand">
+    <div class="about-split-inner flipped">
 
+      <div data-reveal="right">
+        <img src="images/rv.jpg" alt="RV Park at Desert Ironwoods">
+      </div>
 
-</main>
+      <div class="about-split-text" data-reveal="left">
+        <span class="label">Camp With Us</span>
+        <h2 class="title dark-text">RV Park</h2>
+        <p style="color:#666;">
+          One of the largest RV parks in the Anza Borrego area — 130+ sites sitting
+          on 53 acres directly across from Ocotillo Wells SVRA. Park your rig,
+          unload the machines, and be on the trail in minutes.
+        </p>
+        <div style="margin-top: 20px; display: flex; flex-direction: column; gap: 6px;">
+          <div style="display:flex; justify-content:space-between; padding: 9px 0; border-bottom: 1px solid rgba(0,0,0,0.08); font-size: 0.9rem;">
+            <span style="color: #777;">Sites</span>
+            <span style="color: #333; font-weight: 600;">130+ full hookup sites (~30' × 90')</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; padding: 9px 0; border-bottom: 1px solid rgba(0,0,0,0.08); font-size: 0.9rem;">
+            <span style="color: #777;">Power</span>
+            <span style="color: #333; font-weight: 600;">30 AMP &amp; 50 AMP available</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; padding: 9px 0; border-bottom: 1px solid rgba(0,0,0,0.08); font-size: 0.9rem;">
+            <span style="color: #777;">Hookups</span>
+            <span style="color: #333; font-weight: 600;">Power · Water · Sewer</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; padding: 9px 0; border-bottom: 1px solid rgba(0,0,0,0.08); font-size: 0.9rem;">
+            <span style="color: #777;">Stays</span>
+            <span style="color: #333; font-weight: 600;">Nightly · Weekend · Monthly · Seasonal</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; padding: 9px 0; font-size: 0.9rem;">
+            <span style="color: #777;">Extras</span>
+            <span style="color: #333; font-weight: 600;">Laundry · Restrooms · Kids Riding Area</span>
+          </div>
+        </div>
+        <a href="contact.html" class="btn-orange" style="margin-top: 24px;">RV Inquiries</a>
+      </div>
 
+    </div>
+  </section>
 
-<!-- FOOTER -->
-<footer class="text-white pt-5 footer-section">
-  <div class="container">
-    <div class="row align-items-start g-4">
+  <!-- ===================== SPLIT: ON-SITE STORE ===================== -->
+  <section class="about-split bg-dark">
+    <div class="about-split-inner">
 
-      <!-- Logo + short blurb -->
-      <div class="col-md-3">
-        <div class="footer-info">
-          <a href="index.html" class="footer-home-link">
-            <img src="images/logo.png" alt="Desert Ironwoods Resort Logo" class="footer-logo mb-2">
-          </a>
-          <h5 class="fw-bold mt-2">Desert Ironwoods Resort</h5>
-          <p class="mb-2">Your off-road oasis in the heart of Anza Borrego, just across from Ocotillo Wells SVRA.</p>
-          <a href="https://www.facebook.com/DesertIronwoodsResort/" target="_blank" class="facebook-icon">
+      <div data-reveal="left">
+        <img src="images/store.jpg" alt="On-Site General Store at Desert Ironwoods">
+      </div>
+
+      <div class="about-split-text" data-reveal="right">
+        <span class="label">Stocked Up</span>
+        <h2 class="title">On-Site General Store</h2>
+        <p>
+          A fully stocked general store right on the property — everything you need
+          without ever leaving the resort. Fresh food, cold drinks, camping essentials,
+          and a soda fountain and coffee bar on-site.
+        </p>
+        <ul class="feature-list" style="margin-bottom: 0;">
+          <li><i class="bi bi-check-circle-fill"></i> Fresh meats, dairy, produce &amp; pantry staples</li>
+          <li><i class="bi bi-check-circle-fill"></i> Beer, wine coolers, energy drinks &amp; soda fountain</li>
+          <li><i class="bi bi-check-circle-fill"></i> Camping supplies, firewood &amp; charcoal</li>
+          <li><i class="bi bi-check-circle-fill"></i> Sunscreen, first aid, toiletries &amp; essentials</li>
+          <li><i class="bi bi-check-circle-fill"></i> Resort apparel, goggles &amp; riding gear</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================== SPLIT: RENTALS ===================== -->
+  <section class="about-split bg-dark2">
+    <div class="about-split-inner flipped">
+
+      <div data-reveal="right">
+        <img src="images/rental.png" alt="Off-Road Rentals at Desert Ironwoods">
+      </div>
+
+      <div class="about-split-text" data-reveal="left">
+        <span class="label">Hit the Trails</span>
+        <h2 class="title">Off-Road Rentals</h2>
+        <p>
+          Through our sister company Ironwoods Off-Road Rentals, guests can rent
+          a full fleet of Polaris RZR off-road vehicles and be on the trail
+          in no time.
+        </p>
+        <p>
+          Whether you're a seasoned rider or trying it for the first time,
+          we have the right machine for your adventure across 80,000+ acres of
+          Ocotillo Wells SVRA terrain.
+        </p>
+        <a href="https://www.ironwoodsrentals.com" target="_blank" rel="noopener"
+           class="btn-orange" style="margin-top: 10px;">Book a Rental</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================== HOURS & LOCATION ===================== -->
+  <section class="hours-section">
+    <div class="hours-inner">
+      <div style="text-align:center; margin-bottom: 44px;" data-reveal>
+        <span class="label">Plan Your Visit</span>
+        <h2 class="title">Hours &amp; Location</h2>
+      </div>
+      <div class="hours-card" data-reveal>
+
+        <div class="hours-card-section">
+          <h3>Hours of Operation</h3>
+          <ul class="hours-list">
+            <li><span class="day">Monday – Friday</span> <span class="time">8:00 AM – 10:00 PM</span></li>
+            <li><span class="day">Saturday</span>         <span class="time">9:00 AM – 11:00 PM</span></li>
+            <li><span class="day">Sunday</span>           <span class="time">9:00 AM – 9:00 PM</span></li>
+          </ul>
+        </div>
+
+        <div class="hours-card-section hours-location">
+          <h3>Find Us</h3>
+          <div class="location-address">
+            <i class="bi bi-geo-alt-fill"></i>
+            <a href="https://www.google.com/maps/place/Desert+Ironwood+Resort/" target="_blank" rel="noopener">
+              4875 CA-78, Borrego Springs, CA 92004
+            </a>
+          </div>
+          <div class="location-phone">
+            <i class="bi bi-telephone-fill"></i>
+            <a href="tel:+17607675670">(760) 767-5670</a>
+          </div>
+          <div class="location-phone">
+            <i class="bi bi-envelope-fill"></i>
+            <a href="mailto:info@desertironwoods.com">info@desertironwoods.com</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CTA ===================== -->
+  <section class="cta-strip">
+    <div data-reveal>
+      <span class="label">Ready to Visit?</span>
+      <h2 class="title">Come Experience It<br>For Yourself</h2>
+      <p class="subtitle">
+        Book a room, reserve a rental, or just come out and explore.
+        Desert Ironwoods is waiting for you.
+      </p>
+    </div>
+    <div class="cta-actions" style="margin-top: 36px;" data-reveal data-delay="2">
+      <a href="contact.html" class="btn-orange">Book Your Stay</a>
+      <a href="trails.html" class="btn-ghost">Explore Trails</a>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+
+      <div class="footer-brand">
+        <a href="index.html">
+          <img src="images/logo.png" alt="Desert Ironwoods Resort">
+        </a>
+        <p>Your off-road oasis in the heart of Anza Borrego, just across from Ocotillo Wells SVRA.</p>
+        <div class="footer-social">
+          <a href="https://www.facebook.com/DesertIronwoodsResort/" target="_blank" rel="noopener" aria-label="Facebook">
             <i class="bi bi-facebook"></i>
           </a>
         </div>
       </div>
 
-      <!-- Quick Links -->
-      <div class="col-md-3">
-        <h6 class="fw-bold mb-3">Quick Links</h6>
-        <ul class="list-unstyled footer-links">
+      <div class="footer-col">
+        <h6>Quick Links</h6>
+        <ul class="footer-nav-links">
           <li><a href="index.html">Home</a></li>
           <li><a href="about.html">About Us</a></li>
-          <li><a href="https://www.ironwoodsrentals.com" target="_blank">Rentals</a></li>
-          <li><a href="#trails">Hours &amp; Location</a></li>
-          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="trails.html">Trails</a></li>
+          <li><a href="https://www.ironwoodsrentals.com" target="_blank" rel="noopener">Rentals</a></li>
+          <li><a href="contact.html">Contact</a></li>
         </ul>
       </div>
 
-      <!-- Contact Info -->
-      <div class="col-md-3">
-        <h6 class="fw-bold mb-3">Contact</h6>
-        <p class="mb-1">
-          <strong>Phone:</strong> <a href="tel:+15551234567" class="footer-contact-link">(760) 767-5670</a>
-        </p>
-        <p class="mb-1">
-          <strong>Email:</strong> <a href="mailto:info@desertironwoods.com" class="footer-contact-link">info@desertironwoods.com</a>
-        </p>
-        <p class="mb-0">
-          <strong>Address:</strong><br>
-          <a 
-            href="https://www.google.com/maps/place/Desert+Ironwood+Resort/"
-            target="_blank"
-            class="footer-address"
-          >
+      <div class="footer-col">
+        <h6>Contact</h6>
+        <div class="footer-contact-row">
+          <i class="bi bi-telephone-fill"></i>
+          <a href="tel:+17607675670">(760) 767-5670</a>
+        </div>
+        <div class="footer-contact-row">
+          <i class="bi bi-envelope-fill"></i>
+          <a href="mailto:info@desertironwoods.com">info@desertironwoods.com</a>
+        </div>
+        <div class="footer-contact-row">
+          <i class="bi bi-geo-alt-fill"></i>
+          <a href="https://www.google.com/maps/place/Desert+Ironwood+Resort/" target="_blank" rel="noopener">
             4875 CA-78<br>Borrego Springs, CA 92004
           </a>
-        </p>
+        </div>
       </div>
 
-      <!-- Accurate Location Map -->
-      <div class="col-md-3">
-        <h6 class="fw-bold mb-3">Find Us</h6>
-        <div class="map-container-small">
+      <div class="footer-col footer-find-us">
+        <h6>Find Us</h6>
+        <div class="footer-map">
           <iframe
-            width="300"
-            height="200"
-            style="border:0;"
             loading="lazy"
             allowfullscreen
             referrerpolicy="no-referrer-when-downgrade"
@@ -283,14 +329,12 @@
       </div>
 
     </div>
-  </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 Desert Ironwoods Resort. All rights reserved.</p>
+      <p>4875 CA-78, Borrego Springs, CA 92004</p>
+    </div>
+  </footer>
 
-  <div class="bg-dark text-center py-3 mt-4">
-    <p class="mb-0">&copy; 2025 Desert Ironwoods Resort. All rights reserved.</p>
-  </div>
-</footer>
-
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
