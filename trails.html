@@ -3,8 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Explore trails and points of interest near Desert Ironwoods Resort — Blowsand Hill, Shell Reef, Pumpkin Patch, Gas Domes, and more in Ocotillo Wells SVRA." />
-  <title>Trails — Desert Ironwoods Resort</title>
+  <meta name="description" content="Explore off-road trails near Desert Ironwoods Resort - Blowsand Hill, Shell Reef, Pumpkin Patch, Gas Domes, Wind Caves, and more. 80,000 acres of OHV terrain at Ocotillo Wells SVRA, Borrego Springs CA." />
+  <title>Trails &amp; Off-Road Maps - Desert Ironwoods Resort | Ocotillo Wells SVRA</title>
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Off-Road Trails Near Desert Ironwoods Resort - Ocotillo Wells SVRA" />
+  <meta property="og:description" content="Interactive trail map for Ocotillo Wells SVRA. Blowsand Hill, Shell Reef, Pumpkin Patch, Gas Domes, Wind Caves and more - all accessible from our RV park in Borrego Springs." />
+  <meta property="og:url" content="https://www.desertironwoods.com/trails.html" />
+  <meta property="og:image" content="https://www.desertironwoods.com/images/Trails.png" />
+  <meta property="og:site_name" content="Desert Ironwoods Resort" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,6 +35,7 @@
         <a href="about.html">About</a>
         <a href="trails.html" class="active">Trails</a>
         <a href="https://www.ironwoodsrentals.com" target="_blank" rel="noopener">Rentals</a>
+        <a href="events.html">Events</a>
         <a href="contact.html">Contact</a>
       </nav>
       <button id="menuToggle" class="hamburger" aria-label="Toggle navigation">
@@ -44,6 +51,7 @@
       <a href="about.html">About</a>
       <a href="trails.html">Trails</a>
       <a href="https://www.ironwoodsrentals.com" target="_blank" rel="noopener">Rentals</a>
+      <a href="events.html">Events</a>
       <a href="contact.html">Contact</a>
       <a href="contact.html" class="mobile-cta">Book Your Stay</a>
     </nav>
@@ -208,7 +216,7 @@
   <script src="script.js"></script>
   <script>
   /* ============================================================
-     TRAILS MAP — Points of Interest Data
+     TRAILS MAP - Points of Interest Data
      Adjust lat/lng coordinates as needed for accuracy.
      difficulty: 1=easy, 2=moderate, 3=hard
      type: 'riding' | 'scenic' | 'family' | 'adventure' | 'resort'
@@ -238,12 +246,12 @@
       tagLabel: 'Riding · Dunes',
       tagClass: 'tag-riding',
       difficulty: 2,
-      description: 'One of the most iconic dune areas in Ocotillo Wells SVRA. Easy to reach from the resort but the hill itself is no joke — serious climbs, open dune riding, and incredible views especially at sunset.',
+      description: 'One of the most iconic dune areas in Ocotillo Wells SVRA. Easy to reach from the resort but the hill itself is no joke - serious climbs, open dune riding, and incredible views especially at sunset.',
       tip: '<i class="bi bi-search"></i> Search <strong>"Blowsand Hill Ocotillo Wells"</strong> on Google Maps or GPS.',
       distance: '~2 mi from resort',
       driveTime: '~5 min by vehicle',
       img: 'images/blowsand.jpg',
-      waypoints: [[33.155676428047855, -116.15446726796125]]
+      preRoute: [[-116.182626,33.149142],[-116.181618,33.151093],[-116.181449,33.152968],[-116.167311,33.151087],[-116.167096,33.153914],[-116.160474,33.153227],[-116.157283,33.153478],[-116.156479,33.153725],[-116.154489,33.155698]]
     },
     {
       id: 'devilslide',
@@ -254,13 +262,13 @@
       tagLabel: 'Riding · Trail',
       tagClass: 'tag-riding',
       difficulty: 1,
-      description: 'A dramatic 200-foot granite formation with something for every skill level — gentle sandy slopes on the south side for beginners and serious technical climbs higher up. Historic gold mine shafts line the mountainside, making it as interesting to explore as it is to ride.',
+      description: 'A dramatic 200-foot granite formation with something for every skill level - gentle sandy slopes on the south side for beginners and serious technical climbs higher up. Historic gold mine shafts line the mountainside, making it as interesting to explore as it is to ride.',
       tip: '<i class="bi bi-search"></i> Search <strong>"Devil Slide Ocotillo Wells"</strong> on your GPS.',
       img: 'images/devil-slide.jpeg',
       distance: '~6 mi from resort',
       driveTime: '~12 min by vehicle',
       imgPosition: 'top',
-      waypoints: [[33.17772439466922, -116.10914834187764]]
+      preRoute: [[-116.182626,33.149142],[-116.181618,33.151093],[-116.181449,33.152968],[-116.150054,33.14911],[-116.15006,33.157224],[-116.148974,33.158281],[-116.150043,33.159297],[-116.147334,33.160658],[-116.147211,33.163928],[-116.146269,33.164876],[-116.144126,33.16555],[-116.141338,33.167546],[-116.136831,33.168756],[-116.133092,33.171275],[-116.125953,33.174339],[-116.115831,33.17484],[-116.10914,33.177716]]
     },
     {
       id: 'shellreef',
@@ -275,7 +283,8 @@
       tip: '<i class="bi bi-search"></i> Search <strong>"Shell Reef Ocotillo Wells"</strong> on your GPS.',
       distance: '~9 mi from resort',
       driveTime: '~20 min by vehicle',
-      img: 'images/shell-reef.jpeg'
+      img: 'images/shell-reef.jpeg',
+      preRoute: [[-116.182626,33.149142],[-116.181618,33.151093],[-116.181449,33.152968],[-116.150054,33.14911],[-116.15006,33.157224],[-116.148974,33.158281],[-116.150043,33.159297],[-116.147334,33.160658],[-116.147037,33.164171],[-116.141338,33.167546],[-116.136831,33.168756],[-116.133092,33.171275],[-116.125953,33.174339],[-116.115831,33.17484],[-116.11142,33.176497],[-116.107174,33.178823],[-116.089957,33.183408],[-116.076837,33.188141],[-116.068271,33.188478]]
     },
     {
       id: 'pumpkin',
@@ -291,6 +300,7 @@
       distance: '~11 mi from resort',
       driveTime: '~25 min by vehicle',
       img: 'images/Trails.png',
+      preRoute: [[-116.182626,33.149142],[-116.181618,33.151093],[-116.181449,33.152968],[-116.150054,33.14911],[-116.15006,33.157224],[-116.148974,33.158281],[-116.150043,33.159297],[-116.147334,33.160658],[-116.147211,33.163928],[-116.146269,33.164876],[-116.144126,33.16555],[-116.141338,33.167546],[-116.136831,33.168756],[-116.133092,33.171275],[-116.125953,33.174339],[-116.115831,33.17484],[-116.11142,33.176497],[-116.107174,33.178823],[-116.094263,33.182108],[-116.082274,33.186165]],
       tracedRoute: [[-116.08224121400644,33.186099951478795],[-116.08372516501379,33.18880227943704],[-116.09023249869139,33.19299519265381],[-116.09324372798346,33.19591134151089],[-116.09363520963163,33.19736703858763],[-116.09122764838835,33.2002535117294],[-116.086714212432,33.2017788343468],[-116.0858004692702,33.20275746202171],[-116.08717896788491,33.20392308754094],[-116.089392723631,33.20441047006749],[-116.09023593389976,33.20554371385181],[-116.08928819355226,33.20735703150457],[-116.08926724200705,33.2083274742441],[-116.08857126288127,33.20942658468388],[-116.08806361712189,33.20968023844044],[-116.08775728667266,33.21011282214741],[-116.08679186586414,33.21061149951328],[-116.08686608423571,33.211048237136396],[-116.08784518027954,33.212450099590555],[-116.0883368233663,33.21390701150521],[-116.08796696291373,33.21449589480085],[-116.08685498109617,33.21643272688061],[-116.08690273898932,33.217394203851],[-116.08632864698382,33.21807759460498],[-116.08506649835414,33.21913453832204],[-116.08469992147297,33.2193305256079],[-116.08412989909456,33.219236116403565],[-116.0832247002709,33.219589251396556],[-116.08242062018273,33.21994389583172],[-116.08207375611542,33.220013975200956],[-116.08147637731533,33.22019795817761],[-116.08047887373374,33.220375061465845],[-116.07984306579704,33.220306689104916],[-116.07820210322575,33.22037282853779],[-116.07780277570063,33.22101476310617],[-116.07643599625209,33.220860984166876],[-116.07538365326337,33.22008832971534],[-116.07322682953944,33.22066863622565],[-116.07184730529261,33.2208010263397],[-116.07146192491106,33.22131333810239],[-116.07235228980451,33.222222287504124],[-116.07200105400827,33.223008752053204],[-116.07064174237681,33.22387877681159],[-116.0699724378897,33.22396245794536],[-116.06868085390687,33.223828900475254],[-116.06865553231393,33.22332154777607]]
     },
     {
@@ -302,12 +312,116 @@
       tagLabel: 'Scenic · Adventure',
       tagClass: 'tag-adventure',
       difficulty: 1,
-      description: 'Active mud pots and strange bubbling geological formations sitting out in the open desert. Easy to reach but far out — a great destination if you\'re pushing deeper into the SVRA for a full day ride.',
-      tip: '<i class="bi bi-search"></i> Search <strong>"Gas Domes Ocotillo Wells"</strong> — best with a GPS, it\'s a haul out there.',
+      description: 'Active mud pots and strange bubbling geological formations sitting out in the open desert. Easy to reach but far out - a great destination if you\'re pushing deeper into the SVRA for a full day ride.',
+      tip: '<i class="bi bi-search"></i> Search <strong>"Gas Domes Ocotillo Wells"</strong> - best with a GPS, it\'s a haul out there.',
       distance: '~18 mi from resort',
       driveTime: '~40 min by vehicle',
       img: 'images/gas-domes.jpg',
+      preRoute: [[-116.182626,33.149142],[-116.181618,33.151093],[-116.181449,33.152968],[-116.150054,33.14911],[-116.15006,33.157224],[-116.148974,33.158281],[-116.150043,33.159297],[-116.147334,33.160658],[-116.147037,33.164171],[-116.141338,33.167546],[-116.136831,33.168756],[-116.133092,33.171275],[-116.125953,33.174339],[-116.115831,33.17484],[-116.11142,33.176497],[-116.107174,33.178823],[-116.089957,33.183408],[-116.076837,33.188141],[-116.067505,33.188537]],
       tracedRoute: [[-116.06748705209436,33.188375094826725],[-116.06688050823807,33.18849961158284],[-116.06577046094814,33.18892730776727],[-116.06516383802195,33.18907966033534],[-116.06441362318408,33.18888095310602],[-116.06323437919713,33.188921476669435],[-116.06256544558767,33.18892730776864],[-116.06199722852324,33.188781845147176],[-116.06040909515333,33.1888182955275],[-116.05874017234139,33.18933951953903],[-116.05791186752077,33.18933415081082],[-116.05710240132672,33.18951923975419],[-116.0565645541394,33.18961712430557],[-116.05559104139044,33.18954408673217],[-116.05507151083872,33.18943899784385],[-116.0543827572244,33.18917539144263],[-116.05349245323285,33.18922841950017],[-116.05307845800343,33.18913627201435],[-116.05267606921441,33.18884731652716],[-116.05216275752099,33.18872926455546],[-116.05169325644027,33.18869391276003],[-116.05057451841068,33.187955187851145],[-116.04978915274265,33.18751302019818],[-116.0485215095625,33.18741287528782],[-116.04728962691603,33.18716168101433],[-116.04651454417431,33.18688288366451],[-116.04544690206112,33.18649564295336],[-116.04442333160017,33.18651450633655],[-116.0434013386381,33.18607438711288],[-116.04271692653202,33.185544171637375],[-116.04209173032785,33.185195121904684],[-116.04075132616751,33.18472370601164],[-116.03970524193161,33.18422588722716],[-116.03853066108903,33.183419685699064],[-116.03823661537635,33.18333867193296],[-116.0375631254883,33.183517853207775],[-116.03709356961886,33.1837282720053],[-116.03632701279182,33.18355366168018],[-116.03482934340224,33.182882081292476],[-116.03456664152493,33.183490174722294],[-116.03424466634343,33.1838833520286],[-116.0337033352724,33.184153826812036],[-116.03315580080137,33.18434968477848],[-116.03226143165446,33.184798457812974],[-116.03145392429475,33.18515665465553],[-116.03035273436093,33.1856798228939],[-116.02950988661007,33.18602218428725],[-116.0286957953148,33.18639210929804],[-116.02789119711177,33.18657881402231],[-116.02733934372216,33.18665625480223],[-116.02638880941387,33.186583944808774],[-116.02576273336368,33.18655031696535],[-116.02503841533954,33.18671857923526],[-116.02372689513291,33.18718610161481],[-116.02257341680155,33.187683081122174],[-116.0218268630108,33.187900740101426],[-116.02096414774878,33.18792552193891],[-116.01983340499541,33.18747417064654],[-116.01938883362229,33.187220415508804],[-116.0186077906286,33.18684683937349],[-116.01735263403516,33.186635171286454],[-116.01562570878593,33.186358872030894],[-116.01489943841642,33.18615982946187],[-116.01370145289438,33.18601232962101],[-116.01222720797222,33.185674526675186],[-116.00942107727435,33.18493478851258],[-116.00843935143243,33.18454577590619],[-116.0069934062798,33.18400660918287],[-116.00612272961453,33.183976402902616],[-116.00526159693715,33.183573156398],[-116.00462579108228,33.18327904435715],[-116.00342473558939,33.182635333800675],[-116.00094886918943,33.18145969531099],[-115.99971174683633,33.181060908800106],[-115.9979536638046,33.18000575223219],[-115.99672750937775,33.17966708500532],[-115.99502784832386,33.17901541443739],[-115.99402487206189,33.17980469528315],[-115.99368681734745,33.180467506525076],[-115.99311704450378,33.18079474726555],[-115.99290314146985,33.18191392380949],[-115.99209431329565,33.18316618000341],[-115.99066627304856,33.18390597120687],[-115.9889953770543,33.18521130686143],[-115.98741768765636,33.186031764670275],[-115.98463036035648,33.187250113637816],[-115.98288923539369,33.187855609793075],[-115.98123926406012,33.18758831855756],[-115.98035577210263,33.1876444920951],[-115.97865695900393,33.188188305744916],[-115.9777740055733,33.189163127034405],[-115.97690967999887,33.18954314139819],[-115.97649781200465,33.18997893860467],[-115.97593846206537,33.190193259791954],[-115.9750771063284,33.190786307899415],[-115.97455255117622,33.19090030206854],[-115.97360678631732,33.19093043016255],[-115.97303212432693,33.19071806041988],[-115.97210240336817,33.19057935622507],[-115.97148207080407,33.19009243106974],[-115.97104714700663,33.189906450092565],[-115.96663712089959,33.18602442324878],[-115.96151515487668,33.18469000512587],[-115.95927465453246,33.182323852235825],[-115.95868290755645,33.18190135796304],[-115.95766072421267,33.180711021325706],[-115.95659575147212,33.18009035873453],[-115.95637312046122,33.17974095062158]]
+    },
+
+    // ── STREET LEGAL LOCATIONS ──────────────────────────────────────
+    {
+      id: 'windcaves',
+      name: 'Wind Caves',
+      lat: 32.99091597136145,
+      lng: -116.11257441110888,
+      type: 'street-legal',
+      tagLabel: 'Street Legal · Hike',
+      tagClass: 'tag-street-legal',
+      difficulty: 1,
+      description: 'Dramatic sandstone cave formations carved by wind and water over millions of years. Access via Split Mountain Road with a short hike from the trailhead. One of the most otherworldly landscapes in all of Anza-Borrego - bring water and a camera.',
+      tip: '<i class="bi bi-car-front-fill"></i> Street legal · high clearance recommended. Search <strong>"Wind Caves Anza-Borrego"</strong> on GPS.',
+      distance: '~14 mi from resort',
+      driveTime: '~30 min by vehicle',
+      img: 'https://upload.wikimedia.org/wikipedia/commons/7/75/Wind_Caves_at_Anza-Borrego_Desert_State_Park_-_52877517764.jpg',
+      preRoute: [[-116.182626,33.149142],[-116.181618,33.151093],[-116.181449,33.152968],[-116.148904,33.148983],[-116.132761,33.144257],[-116.132742,33.106958],[-116.116697,33.101072],[-116.115633,33.100288],[-116.102318,33.069971],[-116.096554,33.040802]],
+      tracedRoute: [[-116.09656815863377,33.03954517226941],[-116.1037540977905,33.036549091155536],[-116.11074993273758,33.023192811497054],[-116.11300892797436,33.01550648968413],[-116.11205840692172,33.01419934440855],[-116.11046153155361,33.01528331991116],[-116.1100433022907,33.011106752827786],[-116.11297090713151,33.00993246456133],[-116.11525215765667,33.00103655546518],[-116.1164308037622,32.99820397242617],[-116.11430163660432,32.996800906416155],[-116.11916830439327,32.99421793110335],[-116.1184714347147,32.993066547162925],[-116.11503579241793,32.992644191279865],[-116.1140922930272,32.992429640404396],[-116.11356248934304,32.99130760185426],[-116.11315851403401,32.99135759397406],[-116.11211215175771,32.991146515941],[-116.11219162231049,32.99086878091626]]
+    },
+    {
+      id: 'theslot',
+      name: 'The Slot',
+      lat: 33.18209807240949,
+      lng: -116.21399975365208,
+      type: 'street-legal',
+      tagLabel: 'Street Legal · Canyon',
+      tagClass: 'tag-street-legal',
+      difficulty: 1,
+      description: 'A narrow winding slot canyon carved through the desert floor - walls just inches apart in places. Walk the half-mile passage of smooth, sculpted stone. No off-road vehicle needed, just your boots and a sense of adventure.',
+      tip: '<i class="bi bi-car-front-fill"></i> Street legal · off DiGiorgio Road near Borrego Springs. Search <strong>"The Slot Anza-Borrego"</strong> on GPS.',
+      distance: '~8 mi from resort',
+      driveTime: '~20 min by vehicle',
+      img: 'https://upload.wikimedia.org/wikipedia/commons/8/8d/In_Anza_Borego_desert%2C_Scott_%26_Robin_Foubister_-_slot_canyon_%2815964441708%29.jpg',
+      preRoute: [[-116.1835,33.1493],[-116.1814144840997,33.15303401213265]],
+      tracedRoute: [[-116.1814144840997,33.15303401213265],[-116.20250001235505,33.15698583288719],[-116.21872279281536,33.158901563321706],[-116.21837264613012,33.16025647790528],[-116.21769199889849,33.160874769017425],[-116.21777889003434,33.161747643165754],[-116.21642568468334,33.16341054495885],[-116.2127570787448,33.166581399595515],[-116.21296610480611,33.16797437721824],[-116.21235489905548,33.16853985250471],[-116.21338408874259,33.172217387776186],[-116.21423035061986,33.17292573126271],[-116.2148590022998,33.173978116728165],[-116.2159954111064,33.176892348992155],[-116.21537192658504,33.17854976296498],[-116.21463335192914,33.17896187151304],[-116.21456094264921,33.17964063430807],[-116.21479265234518,33.180149702954594],[-116.21448853336929,33.180913300378094],[-116.21472024306524,33.18122843388332],[-116.2141274449888,33.18164028942306],[-116.21409971911112,33.18210438596827]]
+    },
+    {
+      id: 'salvationmountain',
+      name: 'Salvation Mountain',
+      lat: 33.2541158753175,
+      lng: -115.47282320847188,
+      type: 'street-legal',
+      tagLabel: 'Street Legal · Landmark',
+      tagClass: 'tag-street-legal',
+      difficulty: 0,
+      description: "Leonard Knight's extraordinary folk-art mountain built over 28 years from adobe, straw, and thousands of gallons of paint. Declared a national treasure by Congress, it's one of the most unique and colorful man-made landmarks in America - and it's completely free to visit.",
+      tip: '<i class="bi bi-car-front-fill"></i> Fully paved access near Niland, CA. Search <strong>"Salvation Mountain"</strong> on GPS.',
+      distance: '~42 mi from resort',
+      driveTime: '~55 min by vehicle',
+      img: 'https://upload.wikimedia.org/wikipedia/commons/b/b4/Salvation_Mountain_001.jpg',
+      preRoute: [[-116.182626,33.149142],[-116.181618,33.151093],[-116.181449,33.152968],[-116.148904,33.148983],[-116.128786,33.143113],[-116.118,33.142287],[-116.104559,33.139864],[-116.080874,33.132165],[-116.056764,33.125751],[-115.855425,33.125772],[-115.853487,33.122149],[-115.850921,33.119067],[-115.843148,33.112015],[-115.838176,33.109132],[-115.828078,33.106802],[-115.800311,33.103304],[-115.769312,33.089613],[-115.760256,33.0835],[-115.752729,33.08137],[-115.749095,33.079829],[-115.7412,33.074305],[-115.728985,33.061439],[-115.723462,33.053486],[-115.718577,33.048775],[-115.714716,33.043282],[-115.712238,33.04097],[-115.707802,33.038598],[-115.702238,33.037486],[-115.679607,33.037125],[-115.621599,33.037348],[-115.621608,33.073922],[-115.620443,33.074927],[-115.614944,33.074987],[-115.614458,33.075599],[-115.614116,33.125047],[-115.612904,33.125731],[-115.514236,33.125747],[-115.514421,33.134552],[-115.515112,33.135962],[-115.518396,33.139761],[-115.519061,33.142054],[-115.519073,33.230553],[-115.516916,33.233524],[-115.510471,33.240214],[-115.505727,33.24045],[-115.50255,33.241815],[-115.483653,33.241809],[-115.479794,33.243072],[-115.478188,33.244427],[-115.473913,33.254522],[-115.47282320847188,33.2541158753175]]
+    },
+    {
+      id: 'arroyotapiado',
+      name: 'Arroyo Tapiado Mud Caves',
+      lat: 32.92541574369444,
+      lng: -116.19106304252917,
+      type: 'street-legal',
+      tagLabel: 'Street Legal · Caves',
+      tagClass: 'tag-street-legal',
+      difficulty: 2,
+      description: 'The largest mud cave system in the United States. Multiple caves wind through the desert floor - some you can walk upright in, others require crawling. A genuinely wild natural experience hiding in plain sight in Anza-Borrego.',
+      tip: '<i class="bi bi-car-front-fill"></i> Street legal · high clearance strongly recommended via Fish Creek Wash. Search <strong>"Arroyo Tapiado Mud Caves"</strong> on GPS.',
+      distance: '~17 mi from resort',
+      driveTime: '~35 min by vehicle',
+      img: 'https://upload.wikimedia.org/wikipedia/commons/a/a8/Mud_Cave.JPG',
+      preRoute: [[-116.182626,33.149142],[-116.181449,33.152968],[-116.203538,33.157255],[-116.224477,33.159521],[-116.238279,33.158837],[-116.247124,33.156369],[-116.269496,33.142907],[-116.275362,33.143325],[-116.292864,33.138792],[-116.299721,33.134941],[-116.300056,33.131863],[-116.301539,33.130847],[-116.313942,33.133347],[-116.332674,33.132851],[-116.352867,33.135509],[-116.364304,33.134007],[-116.37516,33.137024],[-116.383186,33.134655],[-116.388474,33.134998],[-116.396347,33.132153],[-116.410728,33.131287],[-116.427643,33.128353],[-116.434013,33.128788],[-116.435783,33.124523],[-116.434601,33.119411],[-116.449091,33.110597],[-116.450996,33.105766],[-116.453987,33.10313],[-116.459427,33.100632],[-116.467934,33.099636],[-116.475338,33.096773],[-116.451134,33.089378],[-116.431381,33.070206],[-116.413002,33.045464],[-116.411651,33.040429],[-116.410047,33.039348],[-116.420128,33.019844],[-116.427696,33.017452],[-116.435914,33.01825],[-116.444835,33.014615],[-116.452691,33.013559],[-116.455686,33.011302],[-116.456371,33.008533],[-116.455412,33.005156],[-116.447746,32.998123],[-116.447357,32.995296],[-116.439918,32.980963],[-116.424524,32.97845],[-116.419276,32.981691],[-116.419002,32.978291],[-116.411224,32.974537],[-116.391914,32.970047],[-116.382118,32.971334],[-116.376697,32.975968],[-116.356644,32.976487],[-116.347318,32.976009],[-116.338395,32.970437],[-116.334678,32.969609],[-116.325239,32.971231],[-116.320084,32.969715],[-116.308942,32.969179],[-116.302048,32.960907],[-116.300996,32.956654],[-116.291227,32.953668],[-116.2862,32.949433],[-116.277599,32.945828],[-116.270979,32.939386],[-116.263169,32.936251],[-116.257343,32.93221],[-116.251458,32.924755],[-116.249756,32.920007],[-116.241454,32.915796],[-116.232658,32.908604],[-116.233063,32.903316],[-116.22525,32.890068],[-116.2096683203902,32.8781708262906]],
+      tracedRoute: [[-116.2096683203902,32.8781708262906],[-116.19585705608158,32.87235857516107],[-116.19108450294995,32.87065946246362],[-116.18527685430429,32.8706052606306],[-116.17939870442768,32.8758852675692],[-116.17536382761133,32.87636178702019],[-116.17025732675303,32.87619024031298],[-116.16792849434775,32.87648483173268],[-116.16264433339148,32.875292940213285],[-116.16175357483026,32.873403632526205],[-116.1583717117198,32.8734923927737],[-116.15524650795427,32.8716030467142],[-116.15198952661771,32.87173814920722],[-116.15209013608592,32.870780469956514],[-116.14709319915704,32.87218881821633],[-116.14363894074295,32.87349856202107],[-116.15120141911547,32.87479420352052],[-116.16035071665942,32.88268795103524],[-116.16534400106255,32.88450505026631],[-116.1698392353362,32.890996904146206],[-116.18345003452109,32.89702899499228],[-116.18588733633332,32.90496995892235],[-116.18319830714081,32.90809504959242],[-116.18395427364891,32.91200973056873],[-116.18080300912095,32.9153594764681],[-116.1822640014543,32.9168340237339],[-116.18197842109271,32.91842652386049],[-116.18322273552609,32.918837486983776],[-116.18252918321909,32.91989913288637],[-116.18393668643066,32.92087515094731],[-116.18486137942087,32.92295833982105],[-116.18763468445985,32.923050839834005],[-116.189452944055,32.92602620533302],[-116.19162016256205,32.92576413052508],[-116.19288743440129,32.92670451299594],[-116.19367718351805,32.92645785626554],[-116.19494445535729,32.927398231363654]]
+    },
+    {
+      id: 'coralwasharch',
+      name: 'Coral Wash Arch',
+      lat: 33.30297671042981,
+      lng: -116.00783533491335,
+      type: 'riding',
+      tagLabel: 'Scenic · Off-Road',
+      tagClass: 'tag-riding',
+      difficulty: 1,
+      description: 'A natural stone arch tucked in the badlands west of Borrego Springs. The surrounding wash is rich in color - pinks, reds, and tans layered through the canyon walls. A quieter, lesser-known gem worth the detour.',
+      tip: '<i class="bi bi-flag-fill"></i> Off-road access via wash roads - high clearance required. Search <strong>"Coral Wash Arch Anza-Borrego"</strong> on GPS.',
+      distance: '~12 mi from resort',
+      driveTime: '~25 min by vehicle',
+      img: 'images/coral-wash.jpg',
+      preRoute: [[-116.182626,33.149142],[-116.181618,33.151093],[-116.181449,33.152968],[-116.150054,33.14911],[-116.15006,33.157224],[-116.148974,33.158281],[-116.150043,33.159297],[-116.147334,33.160658],[-116.147037,33.164171],[-116.141338,33.167546],[-116.136831,33.168756],[-116.133092,33.171275],[-116.125953,33.174339],[-116.115831,33.17484],[-116.11142,33.176497],[-116.107174,33.178823],[-116.089957,33.183408],[-116.076837,33.188141],[-116.067505,33.188537],[-115.97835788295218,33.18841226216284]],
+      tracedRoute: [[-115.97835788295218,33.18841226216284],[-115.97884009878929,33.249646078298284],[-115.98158172171368,33.25114292248422],[-115.9893370555229,33.257822182072175],[-115.99471578064528,33.266832232963864],[-115.99523912151251,33.269101088319545],[-115.99487505830061,33.27028060888793],[-115.99340186428033,33.271079888031764],[-115.9933857364386,33.271794549634464],[-115.9949271047416,33.272901408443104],[-115.99577117076467,33.27368379502485],[-115.99641992402543,33.275436573860105],[-115.99751939007771,33.27617666200898],[-115.99740329738867,33.276639111784476],[-115.99895462149244,33.27794358586789],[-115.99936862290593,33.27826132307155],[-115.99903131167258,33.2788579682812],[-115.99938313451409,33.28023516890397],[-116.00010706902911,33.28039778545519],[-116.00130835498314,33.28256608231702],[-116.00091287276805,33.285500223363286],[-115.99699380886422,33.28926113033623],[-115.99721879143779,33.29125238661864],[-116.00441823379396,33.28867480732637],[-116.00227576108443,33.28978422359826],[-116.01015743407771,33.28665965839916],[-116.01019126100059,33.292611787972604],[-115.99532336098711,33.29872122561633],[-115.99423959596355,33.30577218074613],[-116.00066662903801,33.30402097129769],[-116.00755991555957,33.30399594982096],[-116.00785014718767,33.30298249123665]]
+    },
+    {
+      id: 'seventeenpalms',
+      name: 'Seventeen Palms Oasis',
+      lat: 33.2549654011815,
+      lng: -116.1106964999712,
+      type: 'street-legal',
+      tagLabel: 'Street Legal · Oasis',
+      tagClass: 'tag-street-legal',
+      difficulty: 1,
+      description: 'A cluster of native California fan palms growing around a natural spring deep in the Borrego Badlands. Striking contrast against the pale desert floor - lush green shooting out of the cracked earth. A peaceful, almost surreal stop.',
+      tip: '<i class="bi bi-car-front-fill"></i> Street legal · high clearance required via Borrego Badlands wash roads. Search <strong>"Seventeen Palms Oasis"</strong> on GPS.',
+      distance: '~15 mi from resort',
+      driveTime: '~35 min by vehicle',
+      img: 'images/seventeen-palms.jpg',
+      preRoute: [[-116.182626,33.149142],[-116.181618,33.151093],[-116.181449,33.152968],[-116.150054,33.14911],[-116.15006,33.157224],[-116.148974,33.158281],[-116.150043,33.159297],[-116.147334,33.160658],[-116.147211,33.163928],[-116.146269,33.164876],[-116.144126,33.16555],[-116.141338,33.167546],[-116.136831,33.168756],[-116.133092,33.171275],[-116.125953,33.174339],[-116.115831,33.17484],[-116.11142,33.176497],[-116.107174,33.178823],[-116.094263,33.182108],[-116.082274,33.186165]],
+      tracedRoute: [[-116.08224121400644,33.186099951478795],[-116.08372516501379,33.18880227943704],[-116.09023249869139,33.19299519265381],[-116.09324372798346,33.19591134151089],[-116.09363520963163,33.19736703858763],[-116.09122764838835,33.2002535117294],[-116.086714212432,33.2017788343468],[-116.0858004692702,33.20275746202171],[-116.08717896788491,33.20392308754094],[-116.089392723631,33.20441047006749],[-116.09023593389976,33.20554371385181],[-116.08928819355226,33.20735703150457],[-116.08926724200705,33.2083274742441],[-116.08857126288127,33.20942658468388],[-116.08806361712189,33.20968023844044],[-116.08775728667266,33.21011282214741],[-116.08679186586414,33.21061149951328],[-116.08686608423571,33.211048237136396],[-116.08784518027954,33.212450099590555],[-116.0883368233663,33.21390701150521],[-116.08796696291373,33.21449589480085],[-116.08685498109617,33.21643272688061],[-116.08690273898932,33.217394203851],[-116.08632864698382,33.21807759460498],[-116.08506649835414,33.21913453832204],[-116.08469992147297,33.2193305256079],[-116.08412989909456,33.219236116403565],[-116.0832247002709,33.219589251396556],[-116.08242062018273,33.21994389583172],[-116.08207375611542,33.220013975200956],[-116.08147637731533,33.22019795817761],[-116.08047887373374,33.220375061465845],[-116.07984306579704,33.220306689104916],[-116.07820210322575,33.22037282853779],[-116.07780277570063,33.22101476310617],[-116.07643599625209,33.220860984166876],[-116.07538365326337,33.22008832971534],[-116.07322682953944,33.22066863622565],[-116.07184730529261,33.2208010263397],[-116.07146192491106,33.22131333810239],[-116.07235228980451,33.222222287504124],[-116.07200105400827,33.223008752053204],[-116.07064174237681,33.22387877681159],[-116.0699724378897,33.22396245794536],[-116.06868085390687,33.223828900475254],[-116.06865553231393,33.22332154777607],[-116.06801601744161,33.22441792340024],[-116.07551745049233,33.22689877349346],[-116.07837577829179,33.22705592904815],[-116.07932855422445,33.2281447847772],[-116.07920777981045,33.22921117673472],[-116.08040210378319,33.23069287815372],[-116.08050143138863,33.23250222922175],[-116.08131796383502,33.234120360719885],[-116.08218413164283,33.234844853460714],[-116.08222439555163,33.23563706255382],[-116.08462912277611,33.23646545391432],[-116.08570218169982,33.2391882456012],[-116.08954251198804,33.24229155829467],[-116.090041894443,33.24459629002757],[-116.09285956170818,33.24730060239912],[-116.09454928506113,33.24954645023249],[-116.09732525914129,33.25017729598271],[-116.10180606752843,33.25289281555081],[-116.10815761691788,33.25455817469853],[-116.10972664574564,33.25359933542951],[-116.11051116015949,33.25469695319454]]
     }
   ];
 
@@ -315,6 +429,7 @@
      DIFFICULTY DOTS HELPER
   ============================================================ */
   function buildDots(level, type) {
+    if (type === 'street-legal') return '<span style="color:#00d2c8;font-size:0.8rem;font-weight:600;">Street Legal</span>';
     if (level === 0) return '<span style="color:var(--text-muted);font-size:0.8rem;">N/A</span>';
     let colorClass = level === 1 ? 'easy' : level === 2 ? 'moderate' : 'hard';
     let html = '';
@@ -387,10 +502,11 @@
   function createIcon(poi) {
     const size   = poi.isResort ? 44 : 36;
     const iconClass = poi.isResort ? 'bi-house-fill' : getIconClass(poi.type);
+    const extraClass = poi.isResort ? 'resort' : poi.type === 'street-legal' ? 'street-legal' : '';
     return L.divIcon({
       className: '',
       html: `
-        <div class="custom-marker ${poi.isResort ? 'resort' : ''}" style="width:${size}px;height:${size}px;">
+        <div class="custom-marker ${extraClass}" style="width:${size}px;height:${size}px;">
           <i class="bi ${iconClass}" style="font-size:${poi.isResort ? 18 : 13}px;transform:rotate(45deg);color:white;"></i>
         </div>
       `,
@@ -402,11 +518,12 @@
 
   function getIconClass(type) {
     const map = {
-      riding:    'bi-flag-fill',
-      scenic:    'bi-binoculars-fill',
-      family:    'bi-people-fill',
-      adventure: 'bi-exclamation-circle-fill',
-      resort:    'bi-star-fill'
+      riding:       'bi-flag-fill',
+      scenic:       'bi-binoculars-fill',
+      family:       'bi-people-fill',
+      adventure:    'bi-exclamation-circle-fill',
+      resort:       'bi-star-fill',
+      'street-legal': 'bi-car-front-fill'
     };
     return map[type] || 'bi-geo-alt-fill';
   }
@@ -461,7 +578,7 @@
      FOCUS POI FROM CARD CLICK
   ============================================================ */
   /* ============================================================
-     DIRT ROAD ROUTING — OSRM (test: resort → blowsand)
+     DIRT ROAD ROUTING - OSRM (test: resort → blowsand)
      Uses car profile which follows dirt tracks in SVRA area
   ============================================================ */
   const RESORT = POIS.find(p => p.id === 'resort');
@@ -475,88 +592,26 @@
     routeLayers = [];
   }
 
-  async function drawRoute(toPoi) {
+  function drawRoute(toPoi) {
     clearRoute();
     if (toPoi.isResort) return;
 
-    const waypoints = toPoi.waypoints || [];
+    const routeColor = toPoi.type === 'street-legal' ? '#00d2c8' : '#ff7a00';
+    const lineOpts = { color: routeColor, weight: 4, opacity: 0.85, dashArray: '10, 6', lineJoin: 'round' };
 
-    try {
+    if (toPoi.preRoute) {
+      routeLayers.push(L.polyline(toPoi.preRoute.map(c => [c[1], c[0]]), lineOpts).addTo(map));
       if (toPoi.tracedRoute) {
-        // OSRM from resort to first traced point, then exact traced path
-        const firstPt = toPoi.tracedRoute[0];
-        const osrmUrl = `https://router.project-osrm.org/route/v1/car/${RESORT.lng},${RESORT.lat};${firstPt[0]},${firstPt[1]}?overview=full&geometries=geojson`;
-        const res  = await fetch(osrmUrl);
-        const data = await res.json();
-        if (data.routes && data.routes.length > 0) {
-          const roadCoords = data.routes[0].geometry.coordinates.map(c => [c[1], c[0]]);
-          routeLayers.push(L.polyline(roadCoords, { color: '#ff7a00', weight: 4, opacity: 0.85, dashArray: '10, 6', lineJoin: 'round' }).addTo(map));
-        }
-        // Draw the exact traced path
-        const tracedCoords = toPoi.tracedRoute.map(c => [c[1], c[0]]);
-        routeLayers.push(L.polyline(tracedCoords, { color: '#ff7a00', weight: 4, opacity: 0.85, dashArray: '10, 6', lineJoin: 'round' }).addTo(map));
-
-      } else if (toPoi.manualRoute) {
-        // Pure straight-line segments — no OSRM, no paved roads
-        const allPoints = [
-          [RESORT.lat, RESORT.lng],
-          ...waypoints,
-          [toPoi.lat, toPoi.lng]
-        ];
-        const line = L.polyline(allPoints, {
-          color: '#ff7a00',
-          weight: 4,
-          opacity: 0.85,
-          dashArray: '10, 6',
-          lineJoin: 'round'
-        }).addTo(map);
-        routeLayers.push(line);
-
-      } else {
-        // OSRM for paved portion, straight cut for off-road section
-        const roadEnd = waypoints.length > 0
-          ? waypoints[waypoints.length - 1]
-          : [toPoi.lat, toPoi.lng];
-
-        const allStops = [
-          `${RESORT.lng},${RESORT.lat}`,
-          ...waypoints.slice(0, -1).map(w => `${w[1]},${w[0]}`),
-          `${roadEnd[1]},${roadEnd[0]}`
-        ].join(';');
-
-        const url = `https://router.project-osrm.org/route/v1/car/${allStops}?overview=full&geometries=geojson`;
-        const res  = await fetch(url);
-        const data = await res.json();
-
-        if (data.routes && data.routes.length > 0) {
-          const coords = data.routes[0].geometry.coordinates.map(c => [c[1], c[0]]);
-          const distKm = (data.routes[0].distance / 1000).toFixed(1);
-          const mins   = Math.round(data.routes[0].duration / 60);
-
-          const roadLine = L.polyline(coords, {
-            color: '#ff7a00',
-            weight: 4,
-            opacity: 0.85,
-            dashArray: '10, 6',
-            lineJoin: 'round'
-          }).addTo(map);
-          routeLayers.push(roadLine);
-
-          if (waypoints.length > 0) {
-            const offRoadLine = L.polyline(
-              [roadEnd, [toPoi.lat, toPoi.lng]],
-              { color: '#ff7a00', weight: 4, opacity: 0.85, dashArray: '4, 8', lineJoin: 'round' }
-            ).addTo(map);
-            routeLayers.push(offRoadLine);
-          }
-
-          const tipEl = document.getElementById('poiTip');
-          tipEl.innerHTML += `<br><br><i class="bi bi-signpost-split-fill" style="color:var(--orange);"></i>&nbsp; <strong>${distKm} km</strong> from resort &nbsp;·&nbsp; ~${mins} min by vehicle`;
-        }
+        routeLayers.push(L.polyline(toPoi.tracedRoute.map(c => [c[1], c[0]]), lineOpts).addTo(map));
       }
-    } catch(e) {
-      console.warn('Route fetch failed:', e);
+      return;
     }
+
+    // Fallback straight line
+    routeLayers.push(L.polyline(
+      [[RESORT.lat, RESORT.lng], [toPoi.lat, toPoi.lng]],
+      { color: routeColor, weight: 4, opacity: 0.7, dashArray: '6, 10', lineJoin: 'round' }
+    ).addTo(map));
   }
 
   window.focusPoi = function(id) {

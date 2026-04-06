@@ -588,6 +588,236 @@ body.menu-open { overflow: hidden; }
 .feature-section.bg-sand .feature-list li i { color: var(--orange-dark); }
 .feature-section.bg-sand .award-badge { background: rgba(255,122,0,0.08); }
 
+/* === EVENTS PAGE — CINEMATIC PANEL LAYOUT === */
+
+/* Hero */
+.ev-hero {
+  position: relative;
+  height: 100vh;
+  min-height: 600px;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+.ev-hero-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  transform: scale(1.05);
+  transition: transform 8s ease;
+}
+.events-page .ev-hero-bg { transform: scale(1); }
+.ev-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(10,5,0,0.92) 0%, rgba(10,5,0,0.4) 50%, rgba(10,5,0,0.15) 100%);
+}
+.ev-hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 0 80px 100px;
+  max-width: 800px;
+}
+.ev-eyebrow {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-bottom: 16px;
+}
+.ev-hero-title {
+  font-family: var(--font-head);
+  font-size: clamp(3rem, 7vw, 6rem);
+  color: var(--white);
+  line-height: 1.0;
+  margin: 0 0 24px;
+}
+.ev-hero-sub {
+  font-size: 1.05rem;
+  color: rgba(255,255,255,0.65);
+  max-width: 520px;
+  line-height: 1.7;
+  margin: 0;
+}
+.ev-hero-scroll {
+  position: absolute;
+  bottom: 40px;
+  right: 60px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: rgba(255,255,255,0.4);
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+.ev-hero-scroll .scroll-line {
+  width: 1px;
+  height: 50px;
+  background: linear-gradient(to bottom, rgba(255,122,0,0.8), transparent);
+}
+
+/* Cinematic panels */
+.ev-panel {
+  position: relative;
+  height: 85vh;
+  min-height: 520px;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+}
+.ev-panel-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.8s ease;
+}
+.ev-panel:hover .ev-panel-bg { transform: scale(1.03); }
+
+/* Left gradient overlay */
+.ev-panel-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, rgba(8,4,0,0.92) 0%, rgba(8,4,0,0.55) 32%, transparent 50%);
+}
+/* Right gradient overlay */
+.ev-panel-overlay--right {
+  background: linear-gradient(to left, rgba(8,4,0,0.92) 0%, rgba(8,4,0,0.55) 32%, transparent 50%);
+}
+/* Bottom darkening on all panels — matches hero */
+.ev-panel::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(8,4,0,0.88) 0%, rgba(8,4,0,0.3) 35%, transparent 60%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Left-aligned content */
+.ev-panel-content {
+  position: relative;
+  z-index: 2;
+  padding: 60px 80px;
+  max-width: 560px;
+}
+/* Right-aligned content */
+.ev-panel-content--right {
+  margin-left: auto;
+  text-align: right;
+}
+
+.ev-tag {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--orange);
+  border: 1px solid rgba(255,122,0,0.5);
+  padding: 5px 12px;
+  border-radius: 3px;
+  margin-bottom: 20px;
+}
+.ev-panel-content h2 {
+  font-family: var(--font-head);
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  color: var(--white);
+  line-height: 1.05;
+  margin: 0 0 20px;
+}
+.ev-panel-content p {
+  font-size: 0.95rem;
+  color: rgba(255,255,255,0.65);
+  line-height: 1.75;
+  margin: 0;
+}
+
+/* Big background number */
+.ev-panel-num {
+  position: absolute;
+  bottom: -20px;
+  left: -10px;
+  font-family: var(--font-head);
+  font-size: clamp(8rem, 18vw, 16rem);
+  font-weight: 800;
+  color: rgba(255,255,255,0.03);
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+  z-index: 1;
+}
+.ev-panel-num--right {
+  left: auto;
+  right: -10px;
+}
+
+/* More Events Teaser */
+.ev-more {
+  background: var(--dark);
+  padding: 60px 24px;
+  text-align: center;
+}
+.ev-more-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  max-width: 700px;
+  margin: 0 auto;
+}
+.ev-more-inner p {
+  color: var(--orange);
+  font-size: 1.35rem;
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: 0.03em;
+  margin: 0;
+  text-shadow: 0 0 28px rgba(255,122,0,0.45);
+  text-align: center;
+}
+.ev-more-line {
+  flex: 1;
+  min-width: 30px;
+  height: 1px;
+  background: rgba(255,122,0,0.3);
+}
+.ev-more-br { display: none; }
+
+/* Events CTA */
+.ev-cta {
+  background: linear-gradient(145deg, #1c0900, #2e1400, #1c0900);
+  border-top: 1px solid rgba(255,122,0,0.15);
+  padding: 120px 24px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.ev-cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, rgba(255,122,0,0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+.ev-cta-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 680px;
+  margin: 0 auto;
+}
+.ev-cta .title, .ev-cta .subtitle { color: var(--white); }
+.ev-cta .subtitle { margin: 0 auto 38px; }
+.ev-cta .cta-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
 /* === CTA STRIP === */
 .cta-strip {
   background: linear-gradient(145deg, #1c0900, #2e1400, #1c0900);
@@ -878,11 +1108,12 @@ body.menu-open { overflow: hidden; }
   margin-bottom: 14px;
 }
 
-.tag-riding   { background: rgba(255,122,0,0.12); color: var(--orange); }
-.tag-scenic   { background: rgba(100,160,255,0.12); color: #64a0ff; }
-.tag-family   { background: rgba(80,200,120,0.12); color: #50c878; }
-.tag-adventure{ background: rgba(200,120,255,0.12); color: #c878ff; }
-.tag-resort   { background: rgba(255,210,0,0.12); color: #ffd200; }
+.tag-riding      { background: rgba(255,122,0,0.12);   color: var(--orange); }
+.tag-scenic      { background: rgba(100,160,255,0.12); color: #64a0ff; }
+.tag-family      { background: rgba(80,200,120,0.12);  color: #50c878; }
+.tag-adventure   { background: rgba(200,120,255,0.12); color: #c878ff; }
+.tag-resort      { background: rgba(255,210,0,0.12);   color: #ffd200; }
+.tag-street-legal{ background: rgba(0,210,200,0.12);   color: #00d2c8; }
 
 .poi-card h3 {
   font-family: var(--font-head);
@@ -1536,6 +1767,10 @@ body.menu-open { overflow: hidden; }
 
 .custom-marker.resort i { font-size: 18px; }
 
+.custom-marker.street-legal {
+  background: #00d2c8;
+}
+
 /* Leaflet popup override */
 .leaflet-popup-content-wrapper {
   background: rgba(15,15,15,0.96) !important;
@@ -1636,6 +1871,14 @@ body.menu-open { overflow: hidden; }
   .nav-container { padding: 0 20px; }
   .nav-logo img  { height: 52px; }
 
+  /* More events teaser */
+  .ev-more { padding: 36px 32px; }
+  .ev-more-inner { flex-direction: column; gap: 12px; }
+  .ev-more-line { min-width: unset; width: 48px; height: 1px; flex: none; }
+  .ev-more-inner p { font-size: 1rem; line-height: 1.5; white-space: normal; }
+  .ev-more-sep { display: none; }
+  .ev-more-br { display: block; }
+
   /* Hero */
   .hero { min-height: 540px; }
   .hero-title { font-size: 2.6rem; }
@@ -1649,6 +1892,10 @@ body.menu-open { overflow: hidden; }
   .amenity-item  { padding: 16px 8px; }
   .amenity-icon  { width: 46px; height: 46px; font-size: 1.2rem; }
   .amenity-label { font-size: 0.7rem; }
+
+  /* Events */
+  .events-section { padding: 70px 0; }
+  .events-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
 
   /* Feature sections */
   .feature-section { padding: 60px 0; }
@@ -1708,6 +1955,26 @@ body.menu-open { overflow: hidden; }
   .page-banner { height: 38vh; min-height: 240px; padding-bottom: 40px; }
   .page-banner-content { padding: 0 20px; }
   .page-banner-content .title { font-size: 1.9rem; }
+
+  /* Events page */
+  .ev-hero-content { padding: 0 24px 80px; }
+  .ev-hero-title { font-size: 2.8rem; }
+  .ev-hero-scroll { display: none; }
+  .ev-panel { height: auto; min-height: 0; flex-direction: column; align-items: stretch; }
+  .ev-panel-bg { position: relative; height: 260px; background-attachment: scroll !important; }
+  .ev-panel-overlay,
+  .ev-panel-overlay--right { background: linear-gradient(to top, rgba(8,4,0,0.9) 0%, transparent 60%); }
+  .ev-panel-content,
+  .ev-panel-content--right {
+    position: relative;
+    margin: 0;
+    text-align: left;
+    padding: 32px 24px 40px;
+    max-width: 100%;
+    background: var(--dark);
+  }
+  .ev-panel-num { display: none; }
+  .ev-cta { padding: 70px 24px; }
 
   /* CTA strip */
   .cta-strip { padding: 70px 20px; }
